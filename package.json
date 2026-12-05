@@ -1,0 +1,9 @@
+{
+  "name": "atrium-academia-aluno",
+  "version": "1.0.0",
+  "private": true,
+  "description": "App do Aluno IA - Atrium Academia",
+  "scripts": {
+    "build": "echo 'Static app ready for deployment'"
+  }
+}

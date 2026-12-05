@@ -1,0 +1,2591 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0B0D">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" type="image/jpeg" href="image/logo-atrium.jpg">
+  <title>Atrium Academia | App do Aluno IA</title>
+
+  <!-- Google Fonts: Inter, Montserrat & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-high": "#2a2a2a",
+            "on-tertiary": "#68000f",
+            "primary-container": "#FF6B00",
+            "surface": "#131313",
+            "on-error": "#690005",
+            "on-secondary": "#2f3131",
+            "on-primary-container": "#FFFFFF",
+            "outline-variant": "#5C3B24",
+            "on-background": "#e5e2e1",
+            "secondary-fixed": "#e3e2e2",
+            "on-surface": "#e5e2e1",
+            "secondary-container": "#484949",
+            "inverse-on-surface": "#313030",
+            "surface-bright": "#3a3939",
+            "primary-fixed-dim": "#FFB380",
+            "on-tertiary-fixed": "#411B00",
+            "primary": "#FFB380",
+            "error-container": "#93000a",
+            "surface-container-low": "#1c1b1b",
+            "on-secondary-container": "#b8b8b8",
+            "background": "#131313",
+            "tertiary-fixed": "#FFE4CC",
+            "on-tertiary-container": "#FFFFFF",
+            "surface-dim": "#131313",
+            "tertiary-fixed-dim": "#FFB380",
+            "outline": "#AD907A",
+            "secondary-fixed-dim": "#c7c6c6",
+            "inverse-surface": "#e5e2e1",
+            "surface-tint": "#FF6B00",
+            "error": "#ffb4ab",
+            "secondary": "#c7c6c6",
+            "surface-container": "#201f1f",
+            "on-primary-fixed-variant": "#933D00",
+            "tertiary": "#FFB380",
+            "inverse-primary": "#E04F00",
+            "surface-variant": "#353534",
+            "on-tertiary-fixed-variant": "#933D00",
+            "on-primary": "#FFFFFF",
+            "tertiary-container": "#E04F00",
+            "on-error-container": "#ffdad6",
+            "on-secondary-fixed": "#1a1c1c",
+            "surface-container-lowest": "#0B0B0D",
+            "primary-fixed": "#FFE4CC",
+            "on-primary-fixed": "#411B00",
+            "on-surface-variant": "#E6CCB9",
+            "on-secondary-fixed-variant": "#464747",
+            "surface-container-highest": "#353534"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem"
+          },
+          fontFamily: {
+            "display-lg": ["Montserrat", "sans-serif"],
+            "headline-md": ["Montserrat", "sans-serif"],
+            "label-sm": ["Montserrat", "sans-serif"],
+            "body-lg": ["Inter", "sans-serif"],
+            "headline-lg": ["Montserrat", "sans-serif"],
+            "timer-display": ["Montserrat", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "display-sm": ["Montserrat", "sans-serif"],
+            "label-lg": ["Montserrat", "sans-serif"],
+            "label-md": ["Montserrat", "sans-serif"],
+            "body-sm": ["Inter", "sans-serif"],
+            "headline-sm": ["Montserrat", "sans-serif"]
+          },
+          fontSize: {
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "900" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "700" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "headline-lg": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+            "timer-display": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-sm": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "700" }]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    @layer base {
+      html, body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        background-color: #050505;
+        color: #e5e2e1;
+        font-family: 'Inter', sans-serif;
+      }
+      .pb-safe { padding-bottom: max(env(safe-area-inset-bottom, 16px), 16px); }
+      .pt-safe { padding-top: max(env(safe-area-inset-top, 0px), 0px); }
+    }
+    ::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .app-frame {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background-color: #131313;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);
+      border-left: 1px solid rgba(255, 255, 255, 0.05);
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .app-view {
+      display: none;
+      width: 100%;
+      animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .app-view.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body class="bg-[#050505] flex justify-center items-start min-h-screen text-on-surface antialiased selection:bg-primary-container selection:text-white">
+  <!-- FRAME DO APLICATIVO MOBILE -->
+  <div class="app-frame">
+
+    <!-- HEADER SUPERIOR FIXO -->
+    <header class="fixed top-0 z-50 w-full max-w-[440px] bg-surface-container-lowest/90 backdrop-blur-xl border-b border-white/5 pt-safe">
+      <div class="h-16 px-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <button onclick="switchTab('inicio')" class="flex items-center gap-2 text-left focus:outline-none min-w-0">
+            <div class="w-8 h-8 rounded-full overflow-hidden bg-[#FF6B00] shrink-0 shadow-[0_0_12px_rgba(255,107,0,0.45)]">
+              <img src="image/logo-atrium.jpg" alt="Atrium Academia" class="w-full h-full object-cover scale-[1.18]">
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="font-headline-sm text-[15px] tracking-tight text-on-surface uppercase font-extrabold">ATRIUM</span>
+              <span class="px-1.5 py-0.5 rounded bg-primary-container text-on-primary-container font-label-sm text-[9px] uppercase tracking-wider font-black">IA</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#39ff14] animate-pulse" title="IA Online"></span>
+            </div>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Botão Modo Treinador Atrium -->
+          <button onclick="switchTab('treinador')" class="flex items-center gap-1 px-2 py-1 rounded-full bg-primary-container/20 text-primary border border-primary-container/40 text-[10px] font-bold uppercase tracking-wider hover:bg-primary-container hover:text-white transition-all shadow-sm">
+            <span class="material-symbols-outlined text-[13px]">tune</span>
+            <span>Treinador</span>
+          </button>
+
+          <!-- Login Google Supabase Auth -->
+          <button onclick="toggleGoogleAuth()" id="google-auth-btn" class="flex items-center gap-1 px-2 py-1 rounded-full bg-surface-container border border-white/10 text-secondary hover:text-white transition-all text-[10px] font-semibold" title="Login Google (Supabase Auth)">
+            <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
+            <span id="google-auth-text">Google</span>
+          </button>
+
+          <button aria-label="Notificações" class="relative w-8 h-8 flex items-center justify-center rounded-full bg-surface-container-low text-secondary hover:text-on-surface transition-colors" onclick="alert('⚡ Notificações Atrium IA:\n\n• Treino B (Superior) programado para hoje.\n• 26 GIFs biomecânicos sincronizados com sucesso.\n• Meta de hidratação: 3.0L.')">
+            <span class="material-symbols-outlined text-[18px]">notifications</span>
+            <span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-primary-container shadow-[0_0_6px_rgba(255,107,0,0.8)]"></span>
+          </button>
+          <div class="relative cursor-pointer" onclick="switchTab('configurar')" title="Configurar Perfil e IA">
+            <div class="w-8 h-8 rounded-full overflow-hidden border border-primary-container/60 bg-[#FF6B00]">
+              <img id="user-header-avatar" alt="Perfil Atrium Academia" class="w-full h-full object-cover scale-[1.18]" src="image/logo-atrium.jpg">
+            </div>
+            <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-primary-container border-2 border-surface"></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTAINER DAS TELAS DO APP (ROTEAMENTO SPA) -->
+    <main class="flex-1 w-full pt-16 pb-24">
+
+      <!-- ========================================== -->
+      <!-- TELA 1: INÍCIO (DASHBOARD DO ALUNO)        -->
+      <!-- ========================================== -->
+      <section id="view-inicio" class="app-view active px-4 pt-3 pb-8 space-y-5">
+        
+        <!-- HERO / BOAS-VINDAS -->
+        <div class="flex flex-col space-y-2 pt-1">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="font-display-sm text-headline-lg text-on-surface tracking-tight">Olá, Aluno!</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface text-[11px] font-semibold tracking-wide">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary-container shadow-[0_0_8px_#FF6B00] animate-pulse"></span>
+                Plano IA Ativo
+              </span>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary-container shadow-inner cursor-pointer" onclick="switchTab('configurar')">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+            </div>
+          </div>
+          <div class="flex flex-col">
+            <p class="font-headline-sm text-body-md text-primary font-bold uppercase tracking-wider">
+              Foco no Objetivo: Hipertrofia &amp; Definição
+            </p>
+            <div class="flex items-center gap-2 mt-0.5 text-secondary font-body-sm text-body-sm">
+              <span class="material-symbols-outlined text-[16px] text-outline">calendar_today</span>
+              <span>Hoje • Treino B (Superior &amp; Peitoral)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- HERO CARD: RITMO DE PERFORMANCE E GAUGE CIRCULAR -->
+        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-surface-container-high via-surface-container to-surface-container-lowest p-space-lg shadow-2xl">
+          <div class="absolute -right-12 -top-12 w-48 h-48 bg-primary-container/20 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute inset-0 bg-gradient-to-b from-white/[0.04] to-transparent pointer-events-none"></div>
+          <div class="relative z-10 flex flex-col space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary">Metas Diárias</span>
+                <h2 class="font-headline-md text-headline-md text-on-surface">Ritmo de Performance</h2>
+              </div>
+              <span class="px-2.5 py-1 rounded bg-primary-container/20 text-primary font-label-md text-label-md">
+                Nível 4 Pro
+              </span>
+            </div>
+
+            <!-- Gauge + Telemetria -->
+            <div class="grid grid-cols-12 gap-3 items-center pt-1">
+              <div class="col-span-5 flex flex-col items-center justify-center relative">
+                <div class="relative w-28 h-28 flex items-center justify-center">
+                  <svg class="w-full h-full -rotate-90 transform" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" fill="transparent" r="40" stroke="#262626" stroke-width="8"></circle>
+                    <circle class="drop-shadow-[0_0_8px_rgba(255,107,0,0.8)]" cx="50" cy="50" fill="transparent" r="40" stroke="#FF6B00" stroke-dasharray="251.2" stroke-dashoffset="62.8" stroke-linecap="round" stroke-width="8.5"></circle>
+                  </svg>
+                  <div class="absolute flex flex-col items-center justify-center text-center">
+                    <span class="font-headline-lg text-headline-md text-on-surface leading-none">75%</span>
+                    <span class="font-label-sm text-[9px] uppercase tracking-wider text-secondary mt-0.5">Concluído</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-span-7 flex flex-col space-y-2.5 pl-1">
+                <div class="flex items-center justify-between p-2 rounded-xl bg-surface-container-low/70">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary-container text-[18px]">local_fire_department</span>
+                    <span class="font-body-sm text-body-sm text-secondary">Calorias</span>
+                  </div>
+                  <span class="font-headline-sm text-body-sm text-on-surface">1.850 <span class="text-[11px] text-secondary font-normal">/ 2.4k</span></span>
+                </div>
+                <div class="flex items-center justify-between p-2 rounded-xl bg-surface-container-low/70">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[18px]">water_drop</span>
+                    <span class="font-body-sm text-body-sm text-secondary">Hidratação</span>
+                  </div>
+                  <span class="font-headline-sm text-body-sm text-on-surface">2.2L <span class="text-[11px] text-secondary font-normal">/ 3.0L</span></span>
+                </div>
+                <div class="flex items-center justify-between p-2 rounded-xl bg-surface-container-low/70">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">fitness_center</span>
+                    <span class="font-body-sm text-body-sm text-secondary">Treino B</span>
+                  </div>
+                  <span class="font-label-sm text-[11px] text-primary-container uppercase font-bold tracking-wider">Pendente</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Botão Iniciar Treino Direto -->
+            <button onclick="switchTab('treino')" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#FF852D] via-primary-container to-[#D95300] text-on-primary-container font-headline-sm text-label-lg uppercase tracking-wider shadow-[0_4px_24px_rgba(255,107,0,0.45)] active:scale-[0.98] transition-transform flex items-center justify-center gap-2">
+              <span>Iniciar Treino do Dia</span>
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STREAK & CALENDÁRIO SEMANAL -->
+        <div class="flex flex-col space-y-3 rounded-2xl bg-surface-container p-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary-container text-[22px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+              <span class="font-headline-sm text-body-md text-on-surface">Fogo de 5 Dias Seguidos</span>
+            </div>
+            <span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-primary-container/20 text-primary-fixed uppercase tracking-wider font-bold">
+              Streak Ativo
+            </span>
+          </div>
+          <div class="grid grid-cols-7 gap-1.5 pt-1 text-center">
+            <div class="flex flex-col items-center gap-1.5">
+              <span class="font-label-sm text-[11px] text-secondary">SEG</span>
+              <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shadow-[0_0_10px_rgba(255,107,0,0.5)]">
+                <span class="material-symbols-outlined text-[18px]">check</span>
+              </div>
+            </div>
+            <div class="flex flex-col items-center gap-1.5">
+              <span class="font-label-sm text-[11px] text-secondary">TER</span>
+              <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shadow-[0_0_10px_rgba(255,107,0,0.5)]">
+                <span class="material-symbols-outlined text-[18px]">check</span>
+              </div>
+            </div>
+            <div class="flex flex-col items-center gap-1.5">
+              <span class="font-label-sm text-[11px] text-secondary">QUA</span>
+              <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shadow-[0_0_10px_rgba(255,107,0,0.5)]">
+                <span class="material-symbols-outlined text-[18px]">check</span>
+              </div>
+            </div>
+            <div class="flex flex-col items-center gap-1.5">
+              <span class="font-label-sm text-[11px] text-primary font-bold">QUI</span>
+              <div class="w-9 h-9 rounded-full bg-surface-bright text-primary-container flex items-center justify-center shadow-[inset_0_0_0_2px_#FF6B00]">
+                <span class="w-2.5 h-2.5 rounded-full bg-primary-container animate-ping"></span>
+              </div>
+            </div>
+            <div class="flex flex-col items-center gap-1.5">
+              <span class="font-label-sm text-[11px] text-secondary">SEX</span>
+              <div class="w-9 h-9 rounded-full bg-surface-container-low text-secondary flex items-center justify-center">
+                <span class="text-body-sm font-semibold text-secondary-container">•</span>
+              </div>
+            </div>
+            <div class="flex flex-col items-center gap-1.5">
+              <span class="font-label-sm text-[11px] text-secondary">SÁB</span>
+              <div class="w-9 h-9 rounded-full bg-surface-container-low text-secondary flex items-center justify-center">
+                <span class="text-body-sm font-semibold text-secondary-container">•</span>
+              </div>
+            </div>
+            <div class="flex flex-col items-center gap-1.5">
+              <span class="font-label-sm text-[11px] text-secondary">DOM</span>
+              <div class="w-9 h-9 rounded-full bg-surface-container-low text-secondary flex items-center justify-center">
+                <span class="text-body-sm font-semibold text-secondary-container">•</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACESSO RÁPIDO: GRID 2x2 -->
+        <div class="flex flex-col space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-headline-sm text-headline-sm text-on-surface">Acesso Direto</h3>
+            <button onclick="switchTab('plano')" class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">Ver Mais</button>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div onclick="switchTab('plano')" class="relative overflow-hidden rounded-2xl bg-surface-container p-3.5 flex flex-col justify-between min-h-[140px] cursor-pointer hover:bg-surface-container-high transition-all active:scale-[0.98]">
+              <div class="flex items-start justify-between">
+                <div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined text-[22px]">psychology</span>
+                </div>
+                <span class="material-symbols-outlined text-secondary text-[18px]">north_east</span>
+              </div>
+              <div class="mt-4 flex flex-col">
+                <span class="font-label-sm text-[10px] uppercase tracking-wider text-secondary">Periodização</span>
+                <span class="font-headline-sm text-body-md text-on-surface">Meu Plano IA</span>
+                <span class="font-body-sm text-[11px] text-secondary truncate mt-0.5">Semana 3 • Força</span>
+              </div>
+            </div>
+
+            <div onclick="switchTab('treino')" class="relative overflow-hidden rounded-2xl bg-surface-container p-3.5 flex flex-col justify-between min-h-[140px] cursor-pointer hover:bg-surface-container-high transition-all active:scale-[0.98]">
+              <div class="flex items-start justify-between">
+                <div class="w-10 h-10 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary-container">
+                  <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-label-sm text-[9px] uppercase font-bold">Hoje</span>
+              </div>
+              <div class="mt-4 flex flex-col">
+                <span class="font-label-sm text-[10px] uppercase tracking-wider text-secondary">Treino B</span>
+                <span class="font-headline-sm text-body-md text-on-surface truncate">Superior &amp; Peito</span>
+                <span class="font-body-sm text-[11px] text-secondary mt-0.5">45 min • Intermediário</span>
+              </div>
+            </div>
+
+            <div onclick="switchTab('plano')" class="relative overflow-hidden rounded-2xl bg-surface-container p-3.5 flex flex-col justify-between min-h-[140px] cursor-pointer hover:bg-surface-container-high transition-all active:scale-[0.98]">
+              <div class="flex items-start justify-between">
+                <div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined text-[22px]">restaurant</span>
+                </div>
+                <span class="material-symbols-outlined text-secondary text-[18px]">north_east</span>
+              </div>
+              <div class="mt-4 flex flex-col">
+                <span class="font-label-sm text-[10px] uppercase tracking-wider text-secondary">Nutrição</span>
+                <span class="font-headline-sm text-body-md text-on-surface">Refeições IA</span>
+                <span class="font-body-sm text-[11px] text-secondary truncate mt-0.5">Almoço: 650 kcal</span>
+              </div>
+            </div>
+
+            <div onclick="switchTab('progresso')" class="relative overflow-hidden rounded-2xl bg-surface-container p-3.5 flex flex-col justify-between min-h-[140px] cursor-pointer hover:bg-surface-container-high transition-all active:scale-[0.98]">
+              <div class="flex items-start justify-between">
+                <div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined text-[22px]">monitoring</span>
+                </div>
+                <span class="font-label-sm text-[11px] text-primary-fixed font-bold tracking-tight bg-primary-container/20 px-1.5 py-0.5 rounded">-1.8 kg</span>
+              </div>
+              <div class="mt-4 flex flex-col">
+                <span class="font-label-sm text-[10px] uppercase tracking-wider text-secondary">Progresso</span>
+                <span class="font-headline-sm text-body-md text-on-surface">Biometria</span>
+                <span class="font-body-sm text-[11px] text-secondary truncate mt-0.5">Últimos 30 dias</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRÓXIMA SESSÃO FEATURED CARD -->
+        <div class="flex flex-col space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-headline-sm text-headline-sm text-on-surface">Próxima Sessão</h3>
+            <span class="font-label-sm text-label-sm text-secondary uppercase">Sessão #14</span>
+          </div>
+          <div class="relative overflow-hidden rounded-2xl bg-surface-container-high p-4 flex items-center justify-between gap-3 shadow-lg">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="relative w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 bg-surface-container">
+                <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBY5uglpGQIIW3Mu7XfeDwueJvochbCJzLjJ_CwUUjG-DQRe9o489lxUB8nkxmiSUY19pDWVXQ9bglw2dC55S5pwKidIavU6YCpXc0KCgEoYbVdmlIVTcQPS2RDeNHGFkSlYfLX1diJifQtbmvHkgGzY3g24wXhCpSaiBTyj7KgxzU4GWNLOfbU5fWOlzHOvivq8ECSkFGTXnTLToDOD5ThdhS3QPbixXSCrkthhvY" alt="Atleta Treinando">
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/80 to-transparent"></div>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">Peito &amp; Tríceps</span>
+                <h4 class="font-headline-sm text-headline-sm text-on-surface truncate">Força Total Superior</h4>
+                <div class="flex items-center gap-3 text-secondary font-body-sm text-[12px] mt-1">
+                  <span class="flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[15px] text-secondary">schedule</span> 45 min
+                  </span>
+                  <span class="flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[15px] text-secondary">signal_cellular_alt</span> Intermediário
+                  </span>
+                </div>
+              </div>
+            </div>
+            <button onclick="switchTab('treino')" aria-label="Abrir treino" class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center flex-shrink-0 shadow-[0_0_12px_rgba(255,107,0,0.6)] active:scale-95 transition-transform">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- CHAT IA ATRIUM ACADEMIA (POWERED BY GEMINI) -->
+        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-surface-container-high via-surface-container to-surface-container-lowest p-4 shadow-xl border border-primary-container/20">
+          <div class="flex items-start gap-3.5 mb-3">
+            <div class="relative flex-shrink-0">
+              <div class="w-12 h-12 rounded-full overflow-hidden bg-[#FF6B00] border border-primary-container/60 shadow-[0_0_12px_rgba(255,107,0,0.4)]">
+                <img alt="Treinador Atrium IA" class="w-full h-full object-cover scale-[1.18]" src="image/logo-atrium.jpg">
+              </div>
+              <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-[#39ff14] shadow-[0_0_6px_#39ff14]"></span>
+            </div>
+            <div class="flex flex-col space-y-1 flex-1 min-w-0">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-headline-sm text-body-md text-on-surface font-bold">Atrium IA</span>
+                  <span class="px-1.5 py-0.2 rounded bg-gradient-to-r from-primary-container to-primary text-on-primary-container font-label-sm text-[9px] uppercase font-black">Gemini 1.5</span>
+                </div>
+                <span class="text-[#39ff14] font-label-sm text-[10px] flex items-center gap-1">● Conectado</span>
+              </div>
+              <p class="font-body-sm text-[12px] text-secondary">
+                Metodologia Atrium Academia • Tire dúvidas de postura, dores articulares e nutrição pré-treino.
+              </p>
+            </div>
+          </div>
+
+          <!-- RESPOSTA DA IA (DINÂMICA) -->
+          <div id="ai-chat-response-box" class="p-3 rounded-xl bg-surface-container-lowest/90 border border-white/5 mb-3 text-[12.5px] text-on-surface leading-relaxed">
+            <div class="flex items-center gap-1.5 text-primary text-[11px] font-bold uppercase mb-1">
+              <span class="material-symbols-outlined text-[14px]">psychology</span>
+              <span>Análise do Treinador:</span>
+            </div>
+            <p id="ai-chat-response-text" class="text-secondary-fixed">
+              “Olá! Analisei seus registros de ontem. Programei cadência 2:0:2 no supino para poupar suas articulações. Tem alguma dor ou dúvida sobre a sessão de hoje?”
+            </p>
+          </div>
+
+          <!-- CHIPS DE PERGUNTAS FREQUENTES RÁPIDAS -->
+          <div class="flex gap-1.5 overflow-x-auto pb-2 no-scrollbar mb-2.5">
+            <button onclick="perguntarChip('Estou com desconforto no ombro direito, posso fazer supino?')" class="px-2.5 py-1 rounded-full bg-surface-container text-secondary hover:text-white text-[11px] shrink-0 border border-white/5 transition-all">
+              ⚡ Dor no ombro?
+            </button>
+            <button onclick="perguntarChip('O que comer 45 minutos antes do treino para ter energia máxima?')" class="px-2.5 py-1 rounded-full bg-surface-container text-secondary hover:text-white text-[11px] shrink-0 border border-white/5 transition-all">
+              🍎 Pré-treino ideal
+            </button>
+            <button onclick="perguntarChip('Como é a adaptação do treino para o Programa Movimento 60+?')" class="px-2.5 py-1 rounded-full bg-surface-container text-secondary hover:text-white text-[11px] shrink-0 border border-white/5 transition-all">
+              ❤️ Programa 60+
+            </button>
+            <button onclick="perguntarChip('Qual a cadência recomendada para hipertrofia sem lesionar?')" class="px-2.5 py-1 rounded-full bg-surface-container text-secondary hover:text-white text-[11px] shrink-0 border border-white/5 transition-all">
+              ⏱️ Cadência e postura
+            </button>
+          </div>
+
+          <!-- INPUT DE PERGUNTA PARA A IA -->
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1">
+              <input id="ai-user-input" type="text" placeholder="Pergunte ao Treinador Atrium IA..." class="w-full bg-surface-container-lowest border border-white/10 rounded-xl px-3.5 py-2.5 text-[12.5px] text-white placeholder-secondary focus:outline-none focus:border-primary-container" onkeypress="if(event.key==='Enter')enviarPerguntaIA();">
+            </div>
+            <button onclick="enviarPerguntaIA()" class="w-10 h-10 rounded-xl bg-primary-container text-white flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(255,107,0,0.4)] active:scale-95 transition-all">
+              <span class="material-symbols-outlined text-[18px]">send</span>
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ========================================== -->
+      <!-- TELA 2: MEU PLANO (ROTEIRO SEMANAL & DIETA)-->
+      <!-- ========================================== -->
+      <section id="view-plano" class="app-view px-4 pt-3 pb-8 space-y-5">
+        
+        <!-- IA HEADER BADGE -->
+        <div class="flex flex-col gap-space-xs">
+          <div class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-primary-container/15 text-primary text-label-sm font-label-sm uppercase tracking-wider">
+            <span class="material-symbols-outlined text-[14px]">auto_awesome</span>
+            Plano 100% Personalizado por IA
+          </div>
+          <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mt-1">
+            Roteiro Semanal: Força &amp; Definição
+          </h1>
+          <div class="flex flex-wrap items-center gap-2 mt-1">
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container text-secondary text-body-sm font-body-sm">
+              <span class="material-symbols-outlined text-[15px] text-primary">calendar_today</span>
+              8 Semanas
+            </span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container text-secondary text-body-sm font-body-sm">
+              <span class="material-symbols-outlined text-[15px] text-primary">speed</span>
+              Intermediário
+            </span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container text-secondary text-body-sm font-body-sm">
+              <span class="material-symbols-outlined text-[15px] text-primary">local_fire_department</span>
+              2.350 kcal/dia
+            </span>
+          </div>
+        </div>
+
+        <!-- PULSO DE INTENSIDADE -->
+        <div class="p-space-md rounded-xl bg-surface-container flex flex-col gap-space-sm shadow-md">
+          <div class="flex items-center justify-between text-body-sm font-body-sm">
+            <span class="flex items-center gap-1.5 text-on-surface font-label-md">
+              <span class="material-symbols-outlined text-[16px] text-primary-container">bolt</span>
+              Intensidade Semanal
+            </span>
+            <span class="text-primary font-label-sm uppercase tracking-wider">8/10 • Recuperação Otimizada</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden flex">
+            <div class="h-full bg-gradient-to-r from-primary-container via-tertiary-container to-primary rounded-full transition-all duration-500" style="width: 80%;"></div>
+          </div>
+          <div class="flex items-center justify-between text-body-sm text-secondary-container text-[11px] pt-0.5">
+            <span>Fase de Carga Progressiva</span>
+            <span>Sono estimado: 7h 45m</span>
+          </div>
+        </div>
+
+        <!-- BODY MAP ANATÔMICO (Inspirado no openGym) -->
+        <div class="p-4 rounded-2xl bg-surface-container flex flex-col gap-3 shadow-md border border-white/5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-[20px]">accessibility_new</span>
+              <span class="font-headline-sm text-body-md text-on-surface font-bold">Mapa Muscular da Sessão</span>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-primary-container/20 text-primary-fixed font-label-sm text-[10px] uppercase font-bold tracking-wider">
+              Peito &amp; Tríceps Ativos
+            </span>
+          </div>
+
+          <div class="grid grid-cols-12 gap-3 items-center">
+            <!-- SVG Silhouette with glowing active muscle zones -->
+            <div class="col-span-4 flex items-center justify-center p-2 rounded-xl bg-surface-container-low border border-white/5">
+              <svg viewBox="0 0 100 160" class="w-20 h-auto filter drop-shadow-[0_0_10px_rgba(255,107,0,0.4)]">
+                <!-- Cabeça -->
+                <circle cx="50" cy="18" r="10" fill="#2a2a2a" />
+                <!-- Pescoço -->
+                <rect x="47" y="28" width="6" height="6" fill="#2a2a2a" />
+                <!-- Ombros / Deltoides (ATIVO) -->
+                <ellipse cx="32" cy="38" rx="8" ry="7" fill="#ff4d5a" opacity="0.9" />
+                <ellipse cx="68" cy="38" rx="8" ry="7" fill="#ff4d5a" opacity="0.9" />
+                <!-- Peitoral Maior (ATIVO PRINCIPAL) -->
+                <path d="M 36 38 Q 50 42 64 38 Q 62 56 50 56 Q 38 56 36 38 Z" fill="#FF6B00" filter="drop-shadow(0 0 6px #FF6B00)" />
+                <line x1="50" y1="38" x2="50" y2="55" stroke="#131313" stroke-width="1.5" />
+                <!-- Abdômen (Recuperando) -->
+                <rect x="42" y="58" width="16" height="24" rx="3" fill="#2a2a2a" />
+                <!-- Braços / Tríceps (ATIVO) -->
+                <rect x="22" y="44" width="7" height="24" rx="3" fill="#ff4d5a" />
+                <rect x="71" y="44" width="7" height="24" rx="3" fill="#ff4d5a" />
+                <rect x="20" y="70" width="6" height="20" rx="3" fill="#222222" />
+                <rect x="74" y="70" width="6" height="20" rx="3" fill="#222222" />
+                <!-- Pernas / Quadríceps (Descanso) -->
+                <rect x="36" y="86" width="12" height="34" rx="5" fill="#1c1b1b" />
+                <rect x="52" y="86" width="12" height="34" rx="5" fill="#1c1b1b" />
+                <!-- Panturrilhas -->
+                <rect x="38" y="124" width="9" height="26" rx="4" fill="#181818" />
+                <rect x="53" y="124" width="9" height="26" rx="4" fill="#181818" />
+              </svg>
+            </div>
+
+            <!-- Legenda e status de recuperação muscular -->
+            <div class="col-span-8 flex flex-col gap-2">
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="flex items-center gap-1.5 text-on-surface text-[12px]">
+                  <span class="w-2.5 h-2.5 rounded-full bg-primary-container shadow-[0_0_6px_#FF6B00]"></span>
+                  Peitoral (Foco Primário)
+                </span>
+                <span class="font-bold text-primary text-[11px]">100% Carga</span>
+              </div>
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="flex items-center gap-1.5 text-on-surface text-[12px]">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#ff4d5a]"></span>
+                  Tríceps &amp; Deltoide Ant.
+                </span>
+                <span class="text-secondary text-[11px]">Sinergistas</span>
+              </div>
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="flex items-center gap-1.5 text-secondary text-[12px]">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#2a2a2a]"></span>
+                  Dorsais &amp; Pernas
+                </span>
+                <span class="text-secondary-container text-[11px]">Recuperando</span>
+              </div>
+              <div class="pt-1 text-[11px] text-secondary leading-tight">
+                💡 <em class="text-secondary-fixed">Biomecânica:</em> Intervalo de 48h respeitado desde a última ativação de peitoral.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SELETOR HORIZONTAL DE DIAS -->
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-headline-sm text-headline-sm text-on-surface">Programação Semanal</span>
+            <span class="text-secondary text-body-sm font-body-sm">Semana 1 de 8</span>
+          </div>
+          <div class="flex gap-2 overflow-x-auto pb-1 pt-0.5 no-scrollbar" id="day-tabs-container">
+            <button class="day-tab flex flex-col items-center justify-center min-w-[58px] py-2.5 px-2 rounded-xl bg-primary-container text-on-primary-container shadow-[0_0_16px_rgba(255,107,0,0.45)] transition-all" type="button">
+              <span class="text-label-sm font-label-sm uppercase tracking-wider opacity-90">Hoje</span>
+              <span class="text-headline-sm font-headline-sm">Seg</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-white mt-1"></span>
+            </button>
+            <button class="day-tab flex flex-col items-center justify-center min-w-[58px] py-2.5 px-2 rounded-xl bg-surface-container text-secondary hover:text-on-surface transition-all" type="button">
+              <span class="text-label-sm font-label-sm uppercase tracking-wider text-secondary">Dia 02</span>
+              <span class="text-headline-sm font-headline-sm text-on-surface">Ter</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-primary-container/40 mt-1"></span>
+            </button>
+            <button class="day-tab flex flex-col items-center justify-center min-w-[58px] py-2.5 px-2 rounded-xl bg-surface-container text-secondary hover:text-on-surface transition-all" type="button">
+              <span class="text-label-sm font-label-sm uppercase tracking-wider text-secondary">Dia 03</span>
+              <span class="text-headline-sm font-headline-sm text-on-surface">Qua</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-surface-container-high mt-1"></span>
+            </button>
+            <button class="day-tab flex flex-col items-center justify-center min-w-[58px] py-2.5 px-2 rounded-xl bg-surface-container text-secondary hover:text-on-surface transition-all" type="button">
+              <span class="text-label-sm font-label-sm uppercase tracking-wider text-secondary">Dia 04</span>
+              <span class="text-headline-sm font-headline-sm text-on-surface">Qui</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-primary-container/40 mt-1"></span>
+            </button>
+            <button class="day-tab flex flex-col items-center justify-center min-w-[58px] py-2.5 px-2 rounded-xl bg-surface-container text-secondary hover:text-on-surface transition-all" type="button">
+              <span class="text-label-sm font-label-sm uppercase tracking-wider text-secondary">Dia 05</span>
+              <span class="text-headline-sm font-headline-sm text-on-surface">Sex</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-primary-container/40 mt-1"></span>
+            </button>
+            <button class="day-tab flex flex-col items-center justify-center min-w-[58px] py-2.5 px-2 rounded-xl bg-surface-container text-secondary hover:text-on-surface transition-all" type="button">
+              <span class="text-label-sm font-label-sm uppercase tracking-wider text-secondary">Descanso</span>
+              <span class="text-headline-sm font-headline-sm text-on-surface">Sáb</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-surface-container-high mt-1"></span>
+            </button>
+            <button class="day-tab flex flex-col items-center justify-center min-w-[58px] py-2.5 px-2 rounded-xl bg-surface-container text-secondary hover:text-on-surface transition-all" type="button">
+              <span class="text-label-sm font-label-sm uppercase tracking-wider text-secondary">Recup</span>
+              <span class="text-headline-sm font-headline-sm text-on-surface">Dom</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-surface-container-high mt-1"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ORIENTAÇÃO DIÁRIA BOX -->
+        <div class="p-4 rounded-xl bg-surface-container-low flex items-start gap-3 shadow-sm border border-white/5">
+          <div class="w-8 h-8 rounded-full bg-primary-container/20 flex items-center justify-center text-primary-container shrink-0">
+            <span class="material-symbols-outlined text-[20px]">smart_toy</span>
+          </div>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span class="text-label-sm font-label-sm text-primary uppercase tracking-wider font-bold">Orientação Diária Atrium IA</span>
+            <p class="text-body-sm font-body-sm text-secondary leading-snug">
+              Lembre-se de manter hidratação mínima de <strong class="text-on-surface font-semibold">3.0 Litros</strong> hoje devido ao volume muscular e intensidade da sessão superior.
+            </p>
+          </div>
+        </div>
+
+        <!-- CARD 1: TREINO DO DIA & EXERCÍCIOS -->
+        <div class="rounded-2xl bg-surface-container p-space-md flex flex-col gap-4 shadow-lg">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-9 h-9 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary-container">
+                <span class="material-symbols-outlined text-[22px]">fitness_center</span>
+              </div>
+              <div>
+                <span class="text-label-sm font-label-sm text-primary uppercase tracking-wider font-bold">Treino de Hoje</span>
+                <h2 class="text-headline-sm font-headline-sm text-on-surface">Força Superior &amp; Peitoral</h2>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container text-label-sm font-label-sm uppercase tracking-wider font-bold shadow-[0_0_10px_rgba(255,107,0,0.4)]">
+              Ativo
+            </span>
+          </div>
+
+          <div class="relative w-full h-44 rounded-xl overflow-hidden bg-surface-container-high">
+            <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPxIxqZVu63eODrWsaGqJWaKYr-ppg9diWnsv4k5Kuadi_b3lMzX3b1xLZ_327--1bK3Pu7zK2YEJwiZWYheD9Td6FiyOcGR5LFsQrpBGjFEmOcPUqoK6ker9fY7Q0Ii5e0-rpYRCzOlc4cYm_Bgq3c-5GEUfFssl7iJ7FLZ6lllvgbcE3uomSAn47Vw4OQGBzhwwf4Z0LRIjatsGS5RydThgg3Il8ngHP7Ux1T0c" alt="Treino Barra Supino">
+            <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/40 to-transparent"></div>
+            <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-lowest/85 backdrop-blur-md text-on-surface text-label-sm font-label-sm">
+                <span class="material-symbols-outlined text-[14px] text-primary">timer</span> 45 min
+              </span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-lowest/85 backdrop-blur-md text-on-surface text-label-sm font-label-sm">
+                <span class="material-symbols-outlined text-[14px] text-primary">local_fire_department</span> 420 kcal
+              </span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-lowest/85 backdrop-blur-md text-on-surface text-label-sm font-label-sm">
+                <span class="material-symbols-outlined text-[14px] text-primary">format_list_bulleted</span> 6 exercícios
+              </span>
+            </div>
+          </div>
+
+          <!-- LISTA DE EXERCÍCIOS -->
+          <div class="flex flex-col gap-2 pt-1">
+            <div class="flex items-center justify-between">
+              <span class="text-label-sm font-label-sm text-secondary uppercase tracking-wider font-bold">Principais Movimentos</span>
+              <button onclick="abrirBiblioteca()" class="text-primary hover:text-white text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors">
+                <span class="material-symbols-outlined text-[15px]">video_library</span>
+                <span>Ver Todos (26)</span>
+              </button>
+            </div>
+            <div class="space-y-2">
+              <div onclick="carregarExercicioNoTreino('supino_reto_com_barra')" class="flex items-center justify-between p-2.5 rounded-xl bg-surface-container-low cursor-pointer hover:bg-surface-container-high transition-all border border-white/5 group">
+                <div class="flex items-center gap-3">
+                  <img src="image/exercises/thumb/supino_reto_com_barra.png" alt="Supino Reto Barra" class="w-12 h-12 rounded-lg object-cover bg-surface-container-high shrink-0 border border-white/10 group-hover:border-primary-container">
+                  <div>
+                    <p class="text-body-md font-body-md text-on-surface font-semibold group-hover:text-primary transition-colors">Supino Reto com Barra</p>
+                    <p class="text-body-sm font-body-sm text-secondary">4 séries × 8-10 reps • Carga 94kg</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-primary text-[20px]">play_circle</span>
+                </div>
+              </div>
+
+              <div onclick="carregarExercicioNoTreino('supino_inclinado_com_barra')" class="flex items-center justify-between p-2.5 rounded-xl bg-surface-container-low cursor-pointer hover:bg-surface-container-high transition-all border border-white/5 group">
+                <div class="flex items-center gap-3">
+                  <img src="image/exercises/thumb/supino_inclinado_com_barra.png" alt="Supino Inclinado" class="w-12 h-12 rounded-lg object-cover bg-surface-container-high shrink-0 border border-white/10 group-hover:border-primary-container">
+                  <div>
+                    <p class="text-body-md font-body-md text-on-surface font-semibold group-hover:text-primary transition-colors">Supino Inclinado com Barra</p>
+                    <p class="text-body-sm font-body-sm text-secondary">4 séries × 10 reps • Carga 70kg</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-primary text-[20px]">play_circle</span>
+                </div>
+              </div>
+
+              <div onclick="carregarExercicioNoTreino('crucifixo_reto')" class="flex items-center justify-between p-2.5 rounded-xl bg-surface-container-low cursor-pointer hover:bg-surface-container-high transition-all border border-white/5 group">
+                <div class="flex items-center gap-3">
+                  <img src="image/exercises/thumb/crucifixo_reto.png" alt="Crucifixo Reto" class="w-12 h-12 rounded-lg object-cover bg-surface-container-high shrink-0 border border-white/10 group-hover:border-primary-container">
+                  <div>
+                    <p class="text-body-md font-body-md text-on-surface font-semibold group-hover:text-primary transition-colors">Crucifixo Reto com Halteres</p>
+                    <p class="text-body-sm font-body-sm text-secondary">3 séries × 12 reps • Carga 20kg</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-primary text-[20px]">play_circle</span>
+                </div>
+              </div>
+
+              <div onclick="carregarExercicioNoTreino('corda_cross')" class="flex items-center justify-between p-2.5 rounded-xl bg-surface-container-low cursor-pointer hover:bg-surface-container-high transition-all border border-white/5 group">
+                <div class="flex items-center gap-3">
+                  <img src="image/exercises/thumb/corda_cross.png" alt="Tríceps Corda" class="w-12 h-12 rounded-lg object-cover bg-surface-container-high shrink-0 border border-white/10 group-hover:border-primary-container">
+                  <div>
+                    <p class="text-body-md font-body-md text-on-surface font-semibold group-hover:text-primary transition-colors">Tríceps Corda no Cross</p>
+                    <p class="text-body-sm font-body-sm text-secondary">3 séries × 12 reps • Carga 25kg</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-primary text-[20px]">play_circle</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BOTÕES DE AÇÃO -->
+          <div class="flex flex-col gap-2 pt-2">
+            <button onclick="switchTab('treino')" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-primary-container to-tertiary-container hover:opacity-95 text-on-primary-container font-headline-sm text-headline-sm uppercase tracking-wider text-center flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(255,107,0,0.4)]">
+              <span class="material-symbols-outlined text-[20px]">play_circle</span>
+              Iniciar Sessão Agora
+            </button>
+            <button onclick="abrirBiblioteca()" class="w-full py-2.5 px-4 rounded-xl bg-surface-container-low hover:bg-surface-container-high text-secondary hover:text-on-surface font-label-md text-label-md text-center transition-colors flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[17px]">video_library</span>
+              <span>Abrir Biblioteca Completa (26 Biomecânicos) →</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- CARD 2: NUTRIÇÃO & MACROS -->
+        <div class="rounded-2xl bg-surface-container p-space-md flex flex-col gap-4 shadow-lg">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-9 h-9 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary-container">
+                <span class="material-symbols-outlined text-[22px]">restaurant</span>
+              </div>
+              <div>
+                <span class="text-label-sm font-label-sm text-primary uppercase tracking-wider font-bold">Nutrição Preditiva IA</span>
+                <h2 class="text-headline-sm font-headline-sm text-on-surface">Plano Alimentar de Segunda</h2>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-secondary text-[22px]">pie_chart</span>
+          </div>
+
+          <div class="p-3 rounded-xl bg-surface-container-low flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="text-body-sm font-body-sm text-on-surface font-bold">Meta Calórica Diária</span>
+              <span class="text-primary font-headline-sm text-headline-sm font-bold">2.350 <span class="text-body-sm font-normal text-secondary">kcal</span></span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <div class="flex flex-col p-2 rounded-lg bg-surface-container-high text-center">
+                <span class="text-label-sm font-label-sm text-secondary uppercase">Proteínas</span>
+                <span class="text-headline-sm font-headline-sm text-on-surface mt-0.5">170g</span>
+                <span class="text-[10px] text-primary font-semibold">29% total</span>
+              </div>
+              <div class="flex flex-col p-2 rounded-lg bg-surface-container-high text-center">
+                <span class="text-label-sm font-label-sm text-secondary uppercase">Carboidratos</span>
+                <span class="text-headline-sm font-headline-sm text-on-surface mt-0.5">220g</span>
+                <span class="text-[10px] text-secondary font-semibold">46% total</span>
+              </div>
+              <div class="flex flex-col p-2 rounded-lg bg-surface-container-high text-center">
+                <span class="text-label-sm font-label-sm text-secondary uppercase">Gorduras</span>
+                <span class="text-headline-sm font-headline-sm text-on-surface mt-0.5">65g</span>
+                <span class="text-[10px] text-secondary font-semibold">25% total</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- LISTA DE REFEIÇÕES -->
+          <div class="flex flex-col gap-2.5">
+            <span class="text-label-sm font-label-sm text-secondary uppercase tracking-wider font-bold">Cronograma de Refeições</span>
+            <div class="flex gap-3 p-3 rounded-xl bg-surface-container-low items-start">
+              <div class="w-14 h-14 rounded-lg bg-surface-container-high shrink-0 overflow-hidden">
+                <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBr4pygJsOc3maGtalTlAAeVXZB9MmnXMe9dTIrH7eavHcBxP9FVNMNBCcuirad4L7DoY_s_SIn1F8o2d47ciBd9MiZZaOyQFrv64ixzdG6S8YgVuBs9feomOUdWO0CZYNxmSlhX-f_pSO3m9pGpY-cFTjg-f5K7yzOSY7xrk9-JuM-up9XJJvcMZpXp52iI56DvsOj_6D9wg_de8f1bh5chEwdTWRQQ-N3BJDzLT8" alt="Café da Manhã">
+              </div>
+              <div class="flex flex-col gap-0.5 flex-1 min-w-0">
+                <div class="flex items-center justify-between">
+                  <span class="text-label-sm font-label-sm text-primary uppercase font-bold">07:30 • Café da Manhã</span>
+                  <span class="text-label-sm font-label-sm text-secondary font-semibold">420 kcal</span>
+                </div>
+                <p class="text-body-sm font-body-sm text-on-surface font-medium leading-snug">
+                  Omelete de 3 ovos inteiros com aveia em flocos e frutas vermelhas frescas.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex gap-3 p-3 rounded-xl bg-surface-container-low items-start">
+              <div class="w-14 h-14 rounded-lg bg-surface-container-high shrink-0 overflow-hidden">
+                <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBymIy3ZDaGtPuWF1UdjdgJgMkQ97z7V-JiNE3pSZEse81x3SUB1rX2Gt4hHBwvsdE-82z1kmmPvx5CsgZlxfQ-8jeQ0vdH9NFecrJG3XKcvHRzvXhVI4k6sjI279sD_Wo5miLC3nbxUMs5oja8fDyyj7da3uSuhgyni1R_3widvjxZZD0FRSuy0cQVHFjX4b9J0GQaBUzQ_tQxQlZC5yroN9-_9HVmhJGFXbhxcM8" alt="Almoço">
+              </div>
+              <div class="flex flex-col gap-0.5 flex-1 min-w-0">
+                <div class="flex items-center justify-between">
+                  <span class="text-label-sm font-label-sm text-primary uppercase font-bold">12:30 • Almoço Anabólico</span>
+                  <span class="text-label-sm font-label-sm text-secondary font-semibold">650 kcal</span>
+                </div>
+                <p class="text-body-sm font-body-sm text-on-surface font-medium leading-snug">
+                  180g Peito de frango grelhado, 150g arroz integral e mix de folhas verdes com azeite.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex gap-3 p-3 rounded-xl bg-surface-container-low items-start">
+              <div class="w-14 h-14 rounded-lg bg-surface-container-high shrink-0 overflow-hidden">
+                <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4GAbb3yWq-83yNHNerkhB_s8hpjOS06yXOh0AbyodMQRp30K_3ifKQlF1CZv4k-r4uL2cQLmeJatTdh8huA1Rfekxs7eoSZ1ydL_Uo9SQXWdNNBdk--OEZHELNKm_8W_bc4WEW0DznXhKBdC9GRz7i2mFdllN7a7xQs3_arKugW2Cvt87XPv5WIvuCNsPuBzs7GXJ8V4sRQnM3FOj2w-F2SPaDVYuSQ9rC-prp94" alt="Pré-treino">
+              </div>
+              <div class="flex flex-col gap-0.5 flex-1 min-w-0">
+                <div class="flex items-center justify-between">
+                  <span class="text-label-sm font-label-sm text-primary uppercase font-bold">16:30 • Pré-Treino Ativo</span>
+                  <span class="text-label-sm font-label-sm text-secondary font-semibold">310 kcal</span>
+                </div>
+                <p class="text-body-sm font-body-sm text-on-surface font-medium leading-snug">
+                  Shake de whey protein isolado com 1 banana prata e canela em pó.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA REFINAR COM IA -->
+        <div class="flex flex-col gap-2 pt-1">
+          <button onclick="switchTab('configurar')" class="w-full py-4 px-5 rounded-2xl bg-surface-container-high hover:bg-surface-bright text-on-surface flex items-center justify-center gap-3 shadow-[0_0_24px_rgba(255,107,0,0.25)] transition-all active:scale-[0.98]" style="box-shadow: inset 0 0 0 1.5px #FF6B00, 0 4px 20px rgba(255, 107, 0, 0.25);">
+            <span class="material-symbols-outlined text-primary-container text-[24px]">tune</span>
+            <span class="font-headline-sm text-headline-sm uppercase tracking-wider text-on-surface font-bold">Refinar Plano com IA</span>
+            <span class="material-symbols-outlined text-secondary text-[20px]">auto_fix_high</span>
+          </button>
+        </div>
+
+      </section>
+
+      <!-- ========================================== -->
+      <!-- TELA 3: TREINO ATIVO (TIMER & REPS TRACKER)-->
+      <!-- ========================================== -->
+      <section id="view-treino" class="app-view px-4 pt-3 pb-8 space-y-5">
+        
+        <!-- TELEMETRIA SUPERIOR -->
+        <div class="flex flex-col space-y-space-xs pt-1">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-primary-container"></span>
+              </span>
+              <span class="font-label-sm text-label-sm text-primary uppercase tracking-widest font-bold">Sessão em Andamento • IA Ativa</span>
+            </div>
+            <div class="flex items-center space-x-1 bg-surface-container-high px-2.5 py-1 rounded-full text-secondary">
+              <span class="material-symbols-outlined text-[14px] text-primary">local_fire_department</span>
+              <span class="font-label-md text-label-md text-on-surface">185 kcal</span>
+            </div>
+          </div>
+          <div class="flex items-end justify-between">
+            <div class="space-y-0.5">
+              <h1 id="active-exercise-title" class="font-headline-lg text-headline-lg text-on-surface font-extrabold tracking-tight">Supino Reto Barra</h1>
+              <p id="active-exercise-muscle" class="font-body-sm text-body-sm text-secondary">Peitoral Maior • Força Pura • Bloco A</p>
+            </div>
+            <div class="flex items-center space-x-1.5 bg-surface-container-low px-3 py-1.5 rounded-xl">
+              <span class="material-symbols-outlined text-[16px] text-secondary">schedule</span>
+              <span class="font-headline-sm text-headline-sm text-on-surface tracking-wider">18:42</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD VISUAL COM GIF BIOMECÂNICO REAL DO EXERCÍCIO -->
+        <div class="relative w-full h-56 rounded-2xl overflow-hidden shadow-xl bg-surface-container-low group border border-white/10">
+          <img id="active-exercise-gif" src="image/exercises/gif/supino_reto_com_barra.gif" alt="Execução Supino Reto com Barra" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/50 to-transparent"></div>
+          
+          <div class="absolute top-3 inset-x-3 flex items-center justify-between">
+            <div class="flex items-center space-x-1.5 bg-surface-container-lowest/80 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10">
+              <span class="material-symbols-outlined text-[14px] text-primary">fitness_center</span>
+              <span id="active-exercise-step" class="font-label-sm text-label-sm text-on-surface tracking-wide uppercase">Exercício 1 de 6</span>
+            </div>
+            <div class="flex items-center space-x-1 bg-primary-container px-2.5 py-1 rounded-full shadow-md shadow-primary-container/30">
+              <span class="material-symbols-outlined text-[13px] text-on-primary-container">workspace_premium</span>
+              <span id="active-exercise-record" class="font-label-sm text-label-sm text-on-primary-container font-black tracking-wider uppercase">Recorde 94kg</span>
+            </div>
+          </div>
+
+          <div class="absolute bottom-3 inset-x-3">
+            <div class="flex items-start space-x-2.5 bg-surface-container-high/90 backdrop-blur-md p-2.5 rounded-xl shadow-lg border border-white/10">
+              <div class="w-7 h-7 rounded-lg bg-surface-container-highest flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-primary text-[18px]">neurology</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between">
+                  <span class="font-label-sm text-label-sm text-primary tracking-wider uppercase font-bold">Feedback Biomecânico Atrium</span>
+                  <span id="active-exercise-cadence" class="font-label-sm text-label-sm text-secondary">Tempo 2:0:2</span>
+                </div>
+                <p id="active-exercise-tip" class="font-body-sm text-body-sm text-on-surface truncate">Retraia bem as escápulas e mantenha o cotovelo a 75° do tronco.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NAVEGADOR RÁPIDO DE EXERCÍCIOS DA SESSÃO -->
+        <div class="flex items-center justify-between bg-surface-container-low px-3 py-2 rounded-xl border border-white/5">
+          <button onclick="prevExercise()" class="flex items-center gap-1 text-[12px] text-secondary hover:text-white font-semibold active:scale-95 transition-all">
+            <span class="material-symbols-outlined text-[16px]">chevron_left</span> Anterior
+          </button>
+          <span id="active-exercise-nav-title" class="font-headline-sm text-[12px] text-primary font-bold truncate max-w-[210px]">
+            1/6 • Supino Reto com Barra
+          </span>
+          <button onclick="nextExercise()" class="flex items-center gap-1 text-[12px] text-primary hover:text-white font-bold active:scale-95 transition-all">
+            Próximo <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+          </button>
+        </div>
+
+        <!-- BOTÃO ACERVO DE 26 BIOMECÂNICOS -->
+        <button onclick="abrirBiblioteca()" class="w-full py-2 px-3 rounded-xl bg-surface-container hover:bg-surface-container-high border border-white/5 text-[11px] text-secondary hover:text-white font-semibold flex items-center justify-center gap-1.5 transition-all">
+          <span class="material-symbols-outlined text-primary text-[16px]">video_library</span>
+          <span>Trocar Exercício da Sessão (26 Biomecânicos Disponíveis)</span>
+        </button>
+
+        <!-- CRONÔMETRO CIRCULAR CENTRAL DE DESCANSO ATIVO -->
+        <div class="flex flex-col items-center justify-center py-2 relative">
+          <div class="absolute w-56 h-56 rounded-full bg-primary-container/15 blur-3xl pointer-events-none"></div>
+          <div class="relative w-64 h-64 flex items-center justify-center">
+            <svg class="w-full h-full transform -rotate-90" viewBox="0 0 240 240">
+              <circle class="stroke-surface-container-high" cx="120" cy="120" fill="none" r="102" stroke-width="12"></circle>
+              <circle class="transition-all duration-1000 ease-linear" cx="120" cy="120" fill="none" id="timer-progress" r="102" stroke="url(#timer-gradient)" stroke-dasharray="640.88" stroke-dashoffset="240" stroke-linecap="round" stroke-width="12"></circle>
+              <defs>
+                <linearGradient id="timer-gradient" x1="0%" x2="100%" y1="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FFB380"></stop>
+                  <stop offset="60%" stop-color="#FF6B00"></stop>
+                  <stop offset="100%" stop-color="#E04F00"></stop>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+              <span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest font-extrabold mb-1">Descanso Ativo</span>
+              <span class="font-timer-display text-timer-display text-on-surface font-black tracking-tighter drop-shadow-md" id="timer-display">
+                00:38
+              </span>
+              <div class="flex items-center space-x-1.5 mt-1 bg-surface-container-low/90 px-3 py-0.5 rounded-full">
+                <span class="material-symbols-outlined text-[13px] text-primary">favorite</span>
+                <span class="font-label-sm text-label-sm text-on-surface font-semibold">124 BPM</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CONTROLES DO TIMER -->
+          <div class="flex items-center justify-center space-x-6 mt-4 z-10">
+            <button aria-label="Diminuir 15 segundos" class="w-12 h-12 rounded-full bg-surface-container-low flex flex-col items-center justify-center text-secondary hover:text-on-surface active:scale-90 transition-all shadow-md" id="btn-minus-15">
+              <span class="material-symbols-outlined text-[20px]">replay_10</span>
+              <span class="font-label-sm text-[9px] -mt-1 font-bold">-15s</span>
+            </button>
+            <button aria-label="Pausar ou Iniciar Descanso" class="w-16 h-16 rounded-full bg-gradient-to-br from-primary via-primary-container to-tertiary-container text-on-primary-container flex items-center justify-center shadow-lg shadow-primary-container/40 active:scale-95 transition-transform" id="btn-play-pause">
+              <span class="material-symbols-outlined text-[32px]" id="play-pause-icon" style="font-variation-settings: 'FILL' 1;">pause</span>
+            </button>
+            <button aria-label="Adicionar 15 segundos" class="w-12 h-12 rounded-full bg-surface-container-low flex flex-col items-center justify-center text-secondary hover:text-on-surface active:scale-90 transition-all shadow-md" id="btn-plus-15">
+              <span class="material-symbols-outlined text-[20px]">forward_10</span>
+              <span class="font-label-sm text-[9px] -mt-1 font-bold">+15s</span>
+            </button>
+          </div>
+
+          <button class="mt-3 px-4 py-1 rounded-full text-secondary hover:text-on-surface font-label-md text-label-md flex items-center space-x-1 transition-colors active:scale-95" id="btn-skip-rest">
+            <span>Pular Descanso</span>
+            <span class="material-symbols-outlined text-[16px]">skip_next</span>
+          </button>
+        </div>
+
+        <!-- CHECKLIST DE SÉRIES INTERATIVO -->
+        <div class="flex flex-col space-y-space-sm">
+          <div class="flex items-center justify-between px-1">
+            <div class="flex items-center space-x-2">
+              <h2 class="font-headline-sm text-headline-sm text-on-surface">Checklist de Séries</h2>
+              <span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+            </div>
+            <span class="font-label-md text-label-md text-secondary" id="sets-counter">
+              Concluídas: <strong class="text-on-surface font-bold">2</strong> de 4
+            </span>
+          </div>
+
+          <div class="flex flex-col space-y-2.5" id="sets-list">
+            <!-- Série 1: Concluída -->
+            <div class="set-row flex items-center justify-between p-3.5 rounded-xl bg-surface-container-low transition-all">
+              <div class="flex items-center space-x-3">
+                <div class="w-7 h-7 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container shadow-sm">
+                  <span class="material-symbols-outlined text-[18px] font-bold">check</span>
+                </div>
+                <div>
+                  <span class="font-label-md text-label-md text-on-surface font-bold">Série 1</span>
+                  <span class="font-body-sm text-body-sm text-secondary ml-1.5 font-medium">12 reps • 80 kg</span>
+                </div>
+              </div>
+              <div class="flex items-center space-x-1.5 text-secondary font-label-sm text-label-sm bg-surface-container px-2.5 py-1 rounded-md">
+                <span class="material-symbols-outlined text-[14px]">done_all</span>
+                <span>RPE 7.5</span>
+              </div>
+            </div>
+
+            <!-- Série 2: Concluída -->
+            <div class="set-row flex items-center justify-between p-3.5 rounded-xl bg-surface-container-low transition-all">
+              <div class="flex items-center space-x-3">
+                <div class="w-7 h-7 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container shadow-sm">
+                  <span class="material-symbols-outlined text-[18px] font-bold">check</span>
+                </div>
+                <div>
+                  <span class="font-label-md text-label-md text-on-surface font-bold">Série 2</span>
+                  <span class="font-body-sm text-body-sm text-secondary ml-1.5 font-medium">10 reps • 88 kg</span>
+                </div>
+              </div>
+              <div class="flex items-center space-x-1.5 text-secondary font-label-sm text-label-sm bg-surface-container px-2.5 py-1 rounded-md">
+                <span class="material-symbols-outlined text-[14px]">done_all</span>
+                <span>RPE 8.5</span>
+              </div>
+            </div>
+
+            <!-- Série 3: Ativa -->
+            <div id="set-row-3" class="set-row relative flex items-center justify-between p-3.5 rounded-xl bg-surface-container-high shadow-lg">
+              <div class="absolute left-0 inset-y-0 w-1 bg-primary-container rounded-l-xl"></div>
+              <div class="flex items-center space-x-3 pl-1">
+                <div class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-primary animate-pulse" id="set-3-icon">
+                  <span class="material-symbols-outlined text-[18px]">hourglass_top</span>
+                </div>
+                <div>
+                  <div class="flex items-center space-x-2">
+                    <span class="font-label-md text-label-md text-on-surface font-bold">Série 3</span>
+                    <span class="bg-primary-container/20 text-primary font-label-sm text-label-sm px-2 py-0.2 rounded font-black tracking-wide uppercase">Atual</span>
+                  </div>
+                  <span class="font-body-sm text-body-sm text-on-surface font-medium">8 reps meta • 94 kg</span>
+                </div>
+              </div>
+              <button class="flex items-center space-x-1 bg-primary-container hover:bg-tertiary-container text-on-primary-container font-label-sm text-label-sm font-bold uppercase tracking-wider px-3 py-1.5 rounded-lg active:scale-95 transition-all shadow-md shadow-primary-container/20" id="btn-complete-set-3">
+                <span>Concluir</span>
+                <span class="material-symbols-outlined text-[15px]">done</span>
+              </button>
+            </div>
+
+            <!-- Série 4: Pendente -->
+            <div id="set-row-4" class="set-row flex items-center justify-between p-3.5 rounded-xl bg-surface-container-low opacity-60 transition-all">
+              <div class="flex items-center space-x-3">
+                <div class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+                  <span class="material-symbols-outlined text-[18px]">fitness_center</span>
+                </div>
+                <div>
+                  <span class="font-label-md text-label-md text-secondary font-bold">Série 4</span>
+                  <span class="font-body-sm text-body-sm text-secondary ml-1.5">Até a falha • 94 kg</span>
+                </div>
+              </div>
+              <span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Aguardando</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- AJUSTES RÁPIDOS DE PESO E REPS -->
+        <div class="grid grid-cols-2 gap-space-sm pt-1">
+          <div class="flex items-center justify-between bg-surface-container-low p-3 rounded-xl">
+            <div class="flex flex-col">
+              <span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-bold">Carga Alvo</span>
+              <span class="font-headline-sm text-headline-sm text-on-surface font-bold" id="weight-val">94 <span class="text-body-sm font-normal text-secondary">kg</span></span>
+            </div>
+            <div class="flex items-center space-x-1">
+              <button onclick="adjustVal('weight', -2)" class="w-8 h-8 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center font-bold text-lg active:scale-90 transition-transform">-</button>
+              <button onclick="adjustVal('weight', 2)" class="w-8 h-8 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center font-bold text-lg active:scale-90 transition-transform">+</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between bg-surface-container-low p-3 rounded-xl">
+            <div class="flex flex-col">
+              <span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-bold">Reps Meta</span>
+              <span class="font-headline-sm text-headline-sm text-on-surface font-bold" id="reps-val">8 <span class="text-body-sm font-normal text-secondary">reps</span></span>
+            </div>
+            <div class="flex items-center space-x-1">
+              <button onclick="adjustVal('reps', -1)" class="w-8 h-8 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center font-bold text-lg active:scale-90 transition-transform">-</button>
+              <button onclick="adjustVal('reps', 1)" class="w-8 h-8 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center font-bold text-lg active:scale-90 transition-transform">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RODAPÉ DE AÇÕES -->
+        <div class="flex flex-col space-y-3 pt-2">
+          <div class="flex items-center justify-between px-1 text-secondary">
+            <div class="flex items-center space-x-1.5">
+              <span class="material-symbols-outlined text-primary text-[18px]">volume_up</span>
+              <span class="font-body-sm text-body-sm">Cochicho de Voz IA Ativado</span>
+            </div>
+            <span class="font-label-sm text-label-sm uppercase text-primary font-bold">Bluetooth Conectado</span>
+          </div>
+          <div class="flex items-center space-x-3">
+            <button onclick="alert('Instruções Biomecânicas Atrium Academia:\n\n1. Pés firmes no chão, glúteo e escápulas travados no banco.\n2. Não deixe a barra bater no peito sem controle.\n3. Empurre acelerando na subida sem esticar o cotovelo totalmente.')" class="w-14 h-14 rounded-2xl bg-surface-container-low flex items-center justify-center text-secondary hover:text-on-surface active:scale-95 transition-transform shrink-0 shadow-md">
+              <span class="material-symbols-outlined text-[24px]">info</span>
+            </button>
+            <button onclick="nextExercise()" class="flex-1 h-14 rounded-2xl bg-gradient-to-r from-primary-container to-tertiary-container text-on-primary-container font-headline-sm text-headline-sm uppercase tracking-wider font-extrabold flex items-center justify-center space-x-2 shadow-lg shadow-primary-container/30 active:scale-[0.98] transition-transform">
+              <span>Próxima Série</span>
+              <span class="material-symbols-outlined text-[22px]">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ========================================== -->
+      <!-- TELA 4: EVOLUÇÃO & MÉTRICAS (GRÁFICO SVG)  -->
+      <!-- ========================================== -->
+      <section id="view-progresso" class="app-view px-4 pt-3 pb-8 space-y-5">
+        
+        <div class="flex flex-col gap-space-xs pt-1">
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="font-headline-lg text-headline-lg tracking-tight text-on-surface uppercase font-extrabold">Evolução &amp; Progresso</h1>
+              <p class="font-body-md text-body-md text-secondary">Acompanhe suas conquistas orientadas por IA</p>
+            </div>
+            <button onclick="alert('Histórico de Pesagens:\n• 15/Out: 84.0 kg\n• 22/Out: 83.1 kg\n• 29/Out: 82.2 kg\n• 05/Nov: 81.4 kg (Hoje)')" aria-label="Histórico de Pesagens" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary-container hover:bg-surface-container-high transition-colors shadow-sm">
+              <span class="material-symbols-outlined text-[22px]">calendar_month</span>
+            </button>
+          </div>
+          
+          <!-- FILTRO DE TEMPO -->
+          <div class="flex items-center gap-space-xs overflow-x-auto py-2 no-scrollbar" id="time-filter-container">
+            <button class="time-pill px-4 py-2 rounded-full font-label-md text-label-md transition-all shrink-0 bg-surface-container text-secondary hover:text-on-surface">
+              7 Dias
+            </button>
+            <button class="time-pill px-4 py-2 rounded-full font-label-md text-label-md transition-all shrink-0 bg-primary-container text-on-primary-container font-bold shadow-[0_0_16px_rgba(255,107,0,0.45)]">
+              30 Dias
+            </button>
+            <button class="time-pill px-4 py-2 rounded-full font-label-md text-label-md transition-all shrink-0 bg-surface-container text-secondary hover:text-on-surface">
+              3 Meses
+            </button>
+            <button class="time-pill px-4 py-2 rounded-full font-label-md text-label-md transition-all shrink-0 bg-surface-container text-secondary hover:text-on-surface">
+              Ano
+            </button>
+          </div>
+        </div>
+
+        <!-- GRÁFICO DE EVOLUÇÃO SVG NEON -->
+        <div class="bg-surface-container-low rounded-xl p-space-md shadow-md relative overflow-hidden border border-white/5">
+          <div class="flex items-center justify-between mb-space-sm">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-primary-container shadow-[0_0_8px_rgba(255,107,0,0.8)]"></span>
+              <span class="font-headline-sm text-headline-sm text-on-surface uppercase tracking-tight">Curva Ponderal</span>
+            </div>
+            <div class="flex items-center gap-1 bg-surface-container-high px-2 py-0.5 rounded-full">
+              <span class="material-symbols-outlined text-primary text-[14px]">psychology</span>
+              <span class="font-label-sm text-label-sm text-primary tracking-wide">IA Preditiva</span>
+            </div>
+          </div>
+          <div class="flex items-baseline justify-between mb-4">
+            <div>
+              <span class="font-timer-display text-timer-display text-on-surface tracking-tight font-extrabold">81.4</span>
+              <span class="font-headline-sm text-headline-sm text-secondary ml-1">kg</span>
+            </div>
+            <div class="text-right">
+              <span class="font-label-sm text-label-sm text-secondary uppercase block">Meta IA Próx. Mês</span>
+              <span class="font-headline-sm text-headline-sm text-primary font-bold">79.0 kg</span>
+            </div>
+          </div>
+
+          <div class="relative w-full h-44">
+            <svg class="w-full h-full overflow-visible" fill="none" viewBox="0 0 340 140" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="glowRedGradient" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#FF6B00" stop-opacity="0.45"></stop>
+                  <stop offset="100%" stop-color="#FF6B00" stop-opacity="0.0"></stop>
+                </linearGradient>
+                <filter height="120%" id="neonBlur" width="120%" x="-10%" y="-10%">
+                  <feGaussianBlur result="blur" stdDeviation="3"></feGaussianBlur>
+                  <feMerge>
+                    <feMergeNode in="blur"></feMergeNode>
+                    <feMergeNode in="SourceGraphic"></feMergeNode>
+                  </feMerge>
+                </filter>
+              </defs>
+              <line stroke="#353534" stroke-dasharray="3 3" stroke-width="0.8" x1="0" x2="340" y1="20" y2="20"></line>
+              <line stroke="#353534" stroke-dasharray="3 3" stroke-width="0.8" x1="0" x2="340" y1="65" y2="65"></line>
+              <line stroke="#353534" stroke-dasharray="3 3" stroke-width="0.8" x1="0" x2="340" y1="110" y2="110"></line>
+              
+              <path d="M 20 25 L 95 50 L 170 75 L 245 95 L 245 135 L 20 135 Z" fill="url(#glowRedGradient)"></path>
+              <path d="M 20 25 L 95 50 L 170 75 L 245 95" filter="url(#neonBlur)" stroke="#FF6B00" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"></path>
+              <path d="M 245 95 L 320 120" stroke="#FFB380" stroke-dasharray="4 4" stroke-linecap="round" stroke-width="2.5"></path>
+              
+              <circle cx="20" cy="25" fill="#FFFFFF" r="4.5" stroke="#FF6B00" stroke-width="2.5"></circle>
+              <circle cx="95" cy="50" fill="#FFFFFF" r="4" stroke="#FF6B00" stroke-width="2.5"></circle>
+              <circle cx="170" cy="75" fill="#FFFFFF" r="4" stroke="#FF6B00" stroke-width="2.5"></circle>
+              <circle cx="245" cy="95" fill="#FF6B00" r="5.5" stroke="#FFFFFF" stroke-width="2.5"></circle>
+              <circle cx="320" cy="120" fill="#353534" r="4.5" stroke="#FFB380" stroke-dasharray="2 2" stroke-width="2"></circle>
+              
+              <text fill="#C7C6C6" font-family="Montserrat" font-size="9" font-weight="600" text-anchor="middle" x="20" y="16">84.0k</text>
+              <text fill="#C7C6C6" font-family="Montserrat" font-size="9" font-weight="600" text-anchor="middle" x="95" y="42">83.1k</text>
+              <text fill="#C7C6C6" font-family="Montserrat" font-size="9" font-weight="600" text-anchor="middle" x="170" y="67">82.2k</text>
+              <text fill="#FFFFFF" font-family="Montserrat" font-size="10" font-weight="700" text-anchor="middle" x="245" y="86">81.4k</text>
+              <text fill="#FFB380" font-family="Montserrat" font-size="9" font-weight="600" text-anchor="middle" x="320" y="112">79.0k*</text>
+            </svg>
+          </div>
+
+          <div class="grid grid-cols-5 text-center mt-2 pt-2 bg-surface-container rounded-lg px-2">
+            <span class="font-label-sm text-label-sm text-secondary">Sem 1</span>
+            <span class="font-label-sm text-label-sm text-secondary">Sem 2</span>
+            <span class="font-label-sm text-label-sm text-secondary">Sem 3</span>
+            <span class="font-label-sm text-label-sm text-primary font-bold">Sem 4</span>
+            <span class="font-label-sm text-label-sm text-primary-fixed-dim">Meta IA</span>
+          </div>
+        </div>
+
+        <!-- GRID DE 4 MÉTRICAS PRINCIPAIS -->
+        <div class="grid grid-cols-2 gap-space-sm">
+          <div class="bg-surface-container rounded-xl p-space-md flex flex-col justify-between shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label-sm text-label-sm uppercase text-secondary font-bold">Peso Atual</span>
+              <div class="w-7 h-7 rounded-full bg-surface-container-high flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-[16px]">scale</span>
+              </div>
+            </div>
+            <div class="my-2">
+              <span class="font-headline-lg text-headline-lg font-extrabold text-on-surface tracking-tight">81.4</span>
+              <span class="font-label-md text-label-md text-secondary ml-0.5">kg</span>
+            </div>
+            <div class="flex items-center gap-1 bg-surface-container-lowest/80 px-2 py-1 rounded w-fit">
+              <span class="material-symbols-outlined text-green-400 text-[14px]">trending_down</span>
+              <span class="font-label-sm text-label-sm font-semibold text-green-400">-2.6 kg</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container rounded-xl p-space-md flex flex-col justify-between shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label-sm text-label-sm uppercase text-secondary font-bold">Adesão Treinos</span>
+              <div class="w-7 h-7 rounded-full bg-surface-container-high flex items-center justify-center text-primary-container">
+                <span class="material-symbols-outlined text-[16px]">fitness_center</span>
+              </div>
+            </div>
+            <div class="my-2">
+              <span class="font-headline-lg text-headline-lg font-extrabold text-on-surface tracking-tight">18</span>
+              <span class="font-label-md text-label-md text-secondary">/ 20</span>
+            </div>
+            <div class="w-full bg-surface-container-lowest rounded-full h-1.5 overflow-hidden">
+              <div class="bg-primary-container h-full rounded-full shadow-[0_0_8px_rgba(255,107,0,0.8)]" style="width: 90%;"></div>
+            </div>
+            <span class="font-label-sm text-label-sm text-secondary mt-1">90% da meta batida</span>
+          </div>
+
+          <div class="bg-surface-container rounded-xl p-space-md flex flex-col justify-between shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label-sm text-label-sm uppercase text-secondary font-bold">Foco Calórico</span>
+              <div class="w-7 h-7 rounded-full bg-surface-container-high flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-[16px]">local_fire_department</span>
+              </div>
+            </div>
+            <div class="my-2">
+              <span class="font-headline-lg text-headline-lg font-extrabold text-on-surface tracking-tight">26</span>
+              <span class="font-label-md text-label-md text-secondary">/ 30 dias</span>
+            </div>
+            <div class="w-full bg-surface-container-lowest rounded-full h-1.5 overflow-hidden">
+              <div class="bg-primary-container h-full rounded-full shadow-[0_0_8px_rgba(255,107,0,0.8)]" style="width: 86%;"></div>
+            </div>
+            <span class="font-label-sm text-label-sm text-secondary mt-1">86% aderência à dieta</span>
+          </div>
+
+          <div class="bg-surface-container rounded-xl p-space-md flex flex-col justify-between shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label-sm text-label-sm uppercase text-secondary font-bold">Força Muscular</span>
+              <div class="w-7 h-7 rounded-full bg-surface-container-high flex items-center justify-center text-primary-container">
+                <span class="material-symbols-outlined text-[16px]">bolt</span>
+              </div>
+            </div>
+            <div class="my-2">
+              <span class="font-headline-lg text-headline-lg font-extrabold text-on-surface tracking-tight">+12%</span>
+            </div>
+            <div class="flex items-center gap-1 bg-surface-container-lowest/80 px-2 py-1 rounded w-fit">
+              <span class="material-symbols-outlined text-primary text-[14px]">arrow_upward</span>
+              <span class="font-label-sm text-label-sm font-semibold text-primary">Carga total</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- BADGES E CONQUISTAS -->
+        <div class="bg-surface-container-low rounded-xl p-space-md space-y-space-sm shadow-sm">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary-container text-[20px]" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+              <h2 class="font-headline-sm text-headline-sm text-on-surface tracking-tight uppercase">Conquistas Batidas</h2>
+            </div>
+            <span class="font-label-sm text-label-sm text-primary uppercase font-bold">3 Novas</span>
+          </div>
+          <div class="grid grid-cols-1 gap-2 pt-1">
+            <div class="flex items-center gap-space-sm p-space-sm bg-surface-container rounded-lg">
+              <div class="w-11 h-11 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-primary-container text-[26px]">shield</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between">
+                  <span class="font-headline-sm text-headline-sm text-on-surface truncate">Foco de Titânio</span>
+                  <span class="font-label-sm text-label-sm text-primary font-bold">15 Treinos</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-secondary truncate">15 dias consecutivos de disciplina absoluta</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-space-sm p-space-sm bg-surface-container rounded-lg">
+              <div class="w-11 h-11 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-primary-container text-[26px]">restaurant</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between">
+                  <span class="font-headline-sm text-headline-sm text-on-surface truncate">Disciplina Nutricional</span>
+                  <span class="font-label-sm text-label-sm text-primary font-bold">Meta 100%</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-secondary truncate">Macronutrientes mantidos no alvo da IA</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-space-sm p-space-sm bg-surface-container rounded-lg">
+              <div class="w-11 h-11 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-primary-container text-[26px]">trophy</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between">
+                  <span class="font-headline-sm text-headline-sm text-on-surface truncate">Recorde Supino Reto</span>
+                  <span class="font-label-sm text-label-sm text-primary font-bold">+10 kg</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-secondary truncate">Novo recorde pessoal de 94kg atingido</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXPORTAR RELATÓRIO PRO WHATSAPP -->
+        <div class="pt-2">
+          <a href="https://wa.me/556136421666?text=Ol%C3%A1%20equipe%20Atrium,%20aqui%20est%C3%A1%20meu%20relat%C3%B3rio%20semanal%20do%20App%20Atrium%20Academia:%0A%E2%80%A2%20Peso%20Atual:%2081.4kg%20(-2.6kg)%0A%E2%80%A2%20Ades%C3%A3o%20de%20Treinos:%2090%25%0A%E2%80%A2%20Carga%20Total:%20+12%25%20de%20progress%C3%A3o" target="_blank" class="w-full h-14 rounded-full bg-gradient-to-r from-[#FF852D] to-primary-container text-on-primary-container font-headline-sm text-headline-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(255,107,0,0.4)] active:scale-[0.98] transition-transform">
+            <span class="material-symbols-outlined text-[22px]">send</span>
+            <span>Enviar Relatório ao Treinador</span>
+          </a>
+          <p class="text-center font-body-sm text-body-sm text-secondary mt-2">Relatório biométrico consolidado com análises da IA</p>
+        </div>
+
+      </section>
+
+      <!-- ========================================== -->
+      <!-- TELA 5: CONFIGURAR IA (ONBOARDING & CALIBRAÇÃO) -->
+      <!-- ========================================== -->
+      <section id="view-configurar" class="app-view px-4 pt-3 pb-8 space-y-6">
+        
+        <!-- STEP BAR -->
+        <div class="flex items-center justify-between py-1">
+          <button onclick="switchTab('inicio')" aria-label="Voltar" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors active:scale-95" type="button">
+            <span class="material-symbols-outlined text-[20px]">arrow_back_ios_new</span>
+          </button>
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-1.5 rounded-full bg-surface-variant"></div>
+            <div class="w-10 h-1.5 rounded-full bg-primary-container shadow-[0_0_12px_rgba(255,107,0,0.6)]"></div>
+            <div class="w-7 h-1.5 rounded-full bg-surface-variant"></div>
+          </div>
+          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-surface-container text-secondary">
+            <span class="material-symbols-outlined text-[22px]">smart_toy</span>
+          </div>
+        </div>
+
+        <!-- HEADER DA CALIBRAÇÃO -->
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low text-primary text-label-sm font-label-sm uppercase tracking-wider mb-2">
+            <span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+            Passo 2 de 3 • Personalização Inteligente
+          </div>
+          <h1 class="text-headline-lg font-headline-lg text-on-surface tracking-tight">
+            Configure seu Plano com IA
+          </h1>
+          <p class="text-body-md font-body-md text-secondary mt-1.5">
+            A inteligência biométrica da Atrium Academia calibra carga metabólica, histórico muscular e rotina para um protocolo sob medida.
+          </p>
+        </div>
+
+        <!-- FORMULÁRIO IA -->
+        <form class="flex flex-col gap-6" onsubmit="event.preventDefault();">
+          
+          <!-- PERGUNTA 1: OBJETIVO PRINCIPAL -->
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <label class="text-label-lg font-label-lg uppercase tracking-wide text-on-surface font-bold">
+                1. Objetivo Principal
+              </label>
+              <span class="text-label-md font-label-md text-primary font-medium">Selecione 1</span>
+            </div>
+            
+            <div class="flex flex-col gap-3" id="goal-container">
+              <!-- Objetivo 1 -->
+              <button class="goal-card group relative w-full text-left p-3.5 rounded-2xl bg-surface-container-low transition-all duration-200 shadow-md ring-2 ring-primary-container shadow-[0_0_24px_rgba(255,107,0,0.25)] flex items-center justify-between" data-goal="strength" type="button">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="w-16 h-16 rounded-xl overflow-hidden bg-surface-container-high flex-shrink-0 relative">
+                    <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtGDyWwSts9ZdbxYVpQ5VHISd1aJH02dUnmleuHNWswmBVqu-gbnCfe43RGozKg0v6C61jSpGpRFBEDkonLkv43bsRHHa9eHjNfQZOeMVjmz8PspnhHGmW2tir7jdIJ2rNkAdX3MQ-OROoZe1TB7OG8WuNYebhgRNmcdjAb9Mv6jfjfzOnh0C3HBwz6goR5X451scikbfEg9GIizwRPZzXWoZYPk9Wer5ERFXWENc" alt="Hipertrofia">
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="text-headline-sm font-headline-sm text-on-surface truncate">Ganhar Massa &amp; Força</span>
+                    <span class="text-body-sm font-body-sm text-secondary line-clamp-1 mt-0.5">Hipertrofia progressiva e potência</span>
+                  </div>
+                </div>
+                <div class="goal-check w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center flex-shrink-0 ml-2 shadow-[0_0_10px_rgba(255,107,0,0.5)]">
+                  <span class="material-symbols-outlined text-[18px] font-bold">check</span>
+                </div>
+              </button>
+
+              <!-- Objetivo 2 -->
+              <button class="goal-card group relative w-full text-left p-3.5 rounded-2xl bg-surface-container-low transition-all duration-200 shadow-sm flex items-center justify-between hover:bg-surface-container" data-goal="fatloss" type="button">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="w-16 h-16 rounded-xl overflow-hidden bg-surface-container-high flex-shrink-0 relative">
+                    <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDT2V9eXUW2QfsHzPHjupvDj-J6RtaG6eLW9Ga7hfuYT0azn4XQP97wQEGa1VR8is62zpZPQXMRVVm8SU97lSzEBPlfPQ40b9jyqcgr7PvpzrhgcEWjjOtryCRYyzpc9L6tRVlk6j_ASMEsBehDuPiXf5AyqP7i2VZ4H7NrILwQ3iXm5RBCixWIUfaOTEc_sjoghtEYaRemoqOeT6okAvVhWEX3z7-lB_cLV9vkjzA" alt="Emagrecimento">
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="text-headline-sm font-headline-sm text-on-surface truncate">Emagrecer &amp; Queima</span>
+                    <span class="text-body-sm font-body-sm text-secondary line-clamp-1 mt-0.5">Queima de gordura e definição</span>
+                  </div>
+                </div>
+                <div class="goal-check w-7 h-7 rounded-full bg-surface-container-high text-secondary flex items-center justify-center flex-shrink-0 ml-2">
+                  <span class="material-symbols-outlined text-[18px]">radio_button_unchecked</span>
+                </div>
+              </button>
+
+              <!-- Objetivo 3 -->
+              <button class="goal-card group relative w-full text-left p-3.5 rounded-2xl bg-surface-container-low transition-all duration-200 shadow-sm flex items-center justify-between hover:bg-surface-container" data-goal="longevity" type="button">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="w-16 h-16 rounded-xl overflow-hidden bg-surface-container-high flex-shrink-0 relative">
+                    <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU4-kNpIUqou1WB5C6EahJQEfP_ApYHtVkfvxdtDjpfdRq0VxMG7NQ1OiZ3XoSc5_U5_6Emj1p6JuN67nTJ3kXpWnfzfZe4aVzSYs5FotSoYbQEv7NKl-928QZkjF-YRzzuSoey-qPPza2sHhst7EtVBdd8m_qIrbh_UwhLhqo4JSb25XlfSi_hm29ITzALqAtL3qLAGSIoR2u2N2zKk6j7pyDGj911lM3TRuxH7c" alt="Longevidade">
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="text-headline-sm font-headline-sm text-on-surface truncate">Saúde &amp; Longevidade</span>
+                    <span class="text-body-sm font-body-sm text-secondary line-clamp-1 mt-0.5">Mobilidade articular e vitalidade</span>
+                  </div>
+                </div>
+                <div class="goal-check w-7 h-7 rounded-full bg-surface-container-high text-secondary flex items-center justify-center flex-shrink-0 ml-2">
+                  <span class="material-symbols-outlined text-[18px]">radio_button_unchecked</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- PERGUNTA 2: SLIDER DE ATIVIDADE FÍSICA -->
+          <div class="flex flex-col gap-4 p-4 rounded-2xl bg-surface-container-low">
+            <div class="flex items-center justify-between">
+              <label class="text-label-lg font-label-lg uppercase tracking-wide text-on-surface font-bold">
+                2. Nível de Atividade Física
+              </label>
+              <span class="text-label-sm font-label-sm px-2 py-0.5 rounded bg-primary-container/20 text-primary uppercase font-bold">Biometria</span>
+            </div>
+            
+            <div class="flex items-start gap-3 p-3 rounded-xl bg-surface-container">
+              <span class="material-symbols-outlined text-primary-container text-[24px] mt-0.5" style="font-variation-settings: 'FILL' 1;">speed</span>
+              <div class="flex flex-col">
+                <span class="text-headline-sm font-headline-sm text-on-surface font-bold" id="activity-label">Moderado</span>
+                <span class="text-body-sm font-body-sm text-secondary mt-0.5" id="activity-desc">Treino regular de 3 a 5 dias por semana</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2 pt-2">
+              <div class="relative flex items-center">
+                <input class="w-full h-2 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-primary-container focus:outline-none" id="activity-slider" max="3" min="0" step="1" style="accent-color: #FF6B00;" type="range" value="2">
+              </div>
+              <div class="grid grid-cols-4 text-center pt-2">
+                <span class="text-label-sm font-label-sm text-secondary text-left">Sedentário</span>
+                <span class="text-label-sm font-label-sm text-secondary text-center">Leve</span>
+                <span class="text-label-sm font-label-sm text-primary text-center font-bold">Moderado</span>
+                <span class="text-label-sm font-label-sm text-secondary text-right">Atleta</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PERGUNTA 3: RESTRIÇÕES ALIMENTARES -->
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <label class="text-label-lg font-label-lg uppercase tracking-wide text-on-surface font-bold">
+                3. Nutrição &amp; Restrições
+              </label>
+              <span class="text-body-sm font-body-sm text-secondary">Múltipla escolha</span>
+            </div>
+            <div class="flex flex-wrap gap-2.5 pt-1" id="tag-group">
+              <button class="diet-tag px-3.5 py-2 rounded-full text-label-md font-label-md bg-surface-container text-secondary flex items-center gap-1.5 transition-all" type="button">
+                <span class="material-symbols-outlined text-[16px] hidden">check</span>
+                <span>Sem Glúten</span>
+              </button>
+              <button class="diet-tag active px-3.5 py-2 rounded-full text-label-md font-label-md bg-primary-container text-on-primary-container flex items-center gap-1.5 shadow-[0_0_12px_rgba(255,107,0,0.4)] transition-all" type="button">
+                <span class="material-symbols-outlined text-[16px] block font-bold">check</span>
+                <span>Sem Lactose</span>
+              </button>
+              <button class="diet-tag px-3.5 py-2 rounded-full text-label-md font-label-md bg-surface-container text-secondary flex items-center gap-1.5 transition-all" type="button">
+                <span class="material-symbols-outlined text-[16px] hidden">check</span>
+                <span>Vegano</span>
+              </button>
+              <button class="diet-tag px-3.5 py-2 rounded-full text-label-md font-label-md bg-surface-container text-secondary flex items-center gap-1.5 transition-all" type="button">
+                <span class="material-symbols-outlined text-[16px] hidden">check</span>
+                <span>Vegetariano</span>
+              </button>
+              <button class="diet-tag active px-3.5 py-2 rounded-full text-label-md font-label-md bg-primary-container text-on-primary-container flex items-center gap-1.5 shadow-[0_0_12px_rgba(255,107,0,0.4)] transition-all" type="button">
+                <span class="material-symbols-outlined text-[16px] block font-bold">check</span>
+                <span>Low Carb</span>
+              </button>
+              <button class="diet-tag px-3.5 py-2 rounded-full text-label-md font-label-md bg-surface-container text-secondary flex items-center gap-1.5 transition-all" type="button">
+                <span class="material-symbols-outlined text-[16px] hidden">check</span>
+                <span>Jejum Intermitente</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- DIAGNÓSTICO ESTIMADO -->
+          <div class="p-4 rounded-2xl bg-surface-container-low flex items-center gap-3.5 border border-white/5">
+            <div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary-container flex-shrink-0">
+              <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">analytics</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="text-label-md font-label-md text-on-surface uppercase tracking-wide font-bold">Cálculo de Carga Metabólica</span>
+              <span class="text-body-sm font-body-sm text-secondary truncate">Estimativa inicial: 2.350 kcal/dia • Foco Hipertrofia</span>
+            </div>
+          </div>
+
+          <!-- BOTÃO SALVAR E GERAR PLANO -->
+          <div class="flex flex-col gap-3 pt-2">
+            <button onclick="saveAndGeneratePlan()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#FF852D] to-[#FF6B00] text-on-primary-container font-headline-sm text-headline-sm uppercase tracking-wider font-extrabold flex items-center justify-center gap-2 shadow-[0_0_28px_rgba(255,107,0,0.55)] active:scale-[0.98] transition-all" id="generate-plan-btn" type="button">
+              <span>Salvar &amp; Atualizar Meu Plano</span>
+              <span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+            </button>
+            <div class="flex items-center justify-center gap-2 text-center">
+              <span class="material-symbols-outlined text-[16px] text-primary">verified_user</span>
+              <span class="text-body-sm font-body-sm text-secondary">
+                Metodologia oficial da <strong class="text-on-surface font-medium">Atrium Academia (Conceito em Saúde)</strong>
+              </span>
+            </div>
+          </div>
+
+        </form>
+
+      </section>
+
+      <!-- ========================================== -->
+      <!-- TELA 6: MODO TREINADOR (PRESCRIÇÃO & DND)  -->
+      <!-- ========================================== -->
+      <section id="view-treinador" class="app-view px-4 pt-3 pb-8 space-y-5">
+        
+        <!-- HEADER DO TREINADOR -->
+        <div class="flex flex-col space-y-1.5 pt-1">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-primary-container shadow-[0_0_8px_#FF6B00] animate-pulse"></span>
+              <span class="font-label-sm text-[11px] text-primary uppercase tracking-widest font-bold">Painel do Treinador • Atrium Academia</span>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-surface-container-high text-secondary text-[10px] font-mono">Formosa - GO</span>
+          </div>
+          <h1 class="font-headline-lg text-headline-lg text-on-surface font-extrabold tracking-tight">Prescrição Rápida</h1>
+          <p class="font-body-sm text-body-sm text-secondary">Ajuste séries, cargas e a ordem dos exercícios com sincronização instantânea no Supabase.</p>
+        </div>
+
+        <!-- SELETOR DE ALUNO ATIVO -->
+        <div class="p-3.5 rounded-2xl bg-surface-container border border-white/5 space-y-2.5">
+          <label class="font-label-sm text-[11px] uppercase tracking-wider text-secondary font-bold flex items-center justify-between">
+            <span>Aluno Selecionado</span>
+            <span class="text-primary text-[10px] font-normal">Sincronizado Supabase</span>
+          </label>
+          <div class="relative">
+            <select id="treinador-aluno-select" onchange="mudarAlunoTreinador(this.value)" class="w-full bg-surface-container-lowest border border-white/10 rounded-xl px-3.5 py-2.5 text-[13px] text-white focus:outline-none focus:border-primary-container appearance-none font-medium">
+              <option value="pedro">Pedro Henrique • Hipertrofia (4x/sem) • Treino B Ativo</option>
+              <option value="camila">Camila Siqueira • Emagrecimento &amp; Definição (3x/sem)</option>
+              <option value="dona_maria">Dona Maria Helena • Movimento 60+ (Lombar Protegida)</option>
+              <option value="joao">João Vitor • Hipertrofia Iniciante (3x/sem)</option>
+            </select>
+            <span class="material-symbols-outlined absolute right-3 top-2.5 text-secondary pointer-events-none text-[20px]">expand_more</span>
+          </div>
+        </div>
+
+        <!-- SELETOR DE FICHA / DIVISÃO (TABS) -->
+        <div class="flex gap-2">
+          <button class="flex-1 py-2 rounded-xl bg-primary-container text-on-primary-container font-headline-sm text-[11px] uppercase tracking-wider font-bold shadow-[0_0_12px_rgba(255,107,0,0.35)]">
+            Ficha B (Superior)
+          </button>
+          <button onclick="alert('Ficha A (Membros Inferiores & Core) selecionada.')" class="flex-1 py-2 rounded-xl bg-surface-container text-secondary hover:text-white font-headline-sm text-[11px] uppercase tracking-wider font-medium">
+            Ficha A (Inferior)
+          </button>
+          <button onclick="alert('Ficha C (Dorsal, Ombros & Trapézio) selecionada.')" class="flex-1 py-2 rounded-xl bg-surface-container text-secondary hover:text-white font-headline-sm text-[11px] uppercase tracking-wider font-medium">
+            Ficha C (Dorsal)
+          </button>
+        </div>
+
+        <!-- LISTA DRAG-AND-DROP DE EXERCÍCIOS DA FICHA -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-primary text-[16px]">drag_indicator</span>
+              <span class="font-headline-sm text-body-sm text-on-surface font-bold uppercase tracking-wider">Ordem dos Exercícios</span>
+            </div>
+            <span class="text-[11px] text-secondary">6 no treino</span>
+          </div>
+
+          <div id="treinador-exercises-list" class="space-y-2">
+            <!-- Exercício 1 -->
+            <div class="flex items-center justify-between p-3 rounded-xl bg-surface-container border border-white/5 hover:border-primary-container/40 transition-all group">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-secondary cursor-grab active:cursor-grabbing text-[18px]">drag_indicator</span>
+                <img src="image/exercises/thumb/supino_reto_com_barra.png" onerror="this.src='image/logo-atrium.jpg'" class="w-10 h-10 rounded-lg object-cover bg-surface-container-low shrink-0 border border-white/5">
+                <div class="min-w-0">
+                  <h4 class="font-headline-sm text-[13px] text-on-surface font-bold truncate">Supino Reto Barra</h4>
+                  <div class="flex items-center gap-1.5 text-[11px] text-secondary mt-0.5">
+                    <span class="text-primary font-bold">4 séries</span>
+                    <span>•</span>
+                    <span>8-10 reps</span>
+                    <span>•</span>
+                    <span>94 kg</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1">
+                <button onclick="editarExercicioTreinador(1)" class="w-7 h-7 rounded-lg bg-surface-container-high text-secondary hover:text-white flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[15px]">edit</span>
+                </button>
+                <button onclick="removerExercicioTreinador(this)" class="w-7 h-7 rounded-lg bg-surface-container-high text-secondary hover:text-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[15px]">delete</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Exercício 2 -->
+            <div class="flex items-center justify-between p-3 rounded-xl bg-surface-container border border-white/5 hover:border-primary-container/40 transition-all group">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-secondary cursor-grab active:cursor-grabbing text-[18px]">drag_indicator</span>
+                <img src="image/exercises/thumb/supino_inclinado_com_barra.png" onerror="this.src='image/logo-atrium.jpg'" class="w-10 h-10 rounded-lg object-cover bg-surface-container-low shrink-0 border border-white/5">
+                <div class="min-w-0">
+                  <h4 class="font-headline-sm text-[13px] text-on-surface font-bold truncate">Supino Inclinado Barra</h4>
+                  <div class="flex items-center gap-1.5 text-[11px] text-secondary mt-0.5">
+                    <span class="text-primary font-bold">4 séries</span>
+                    <span>•</span>
+                    <span>10 reps</span>
+                    <span>•</span>
+                    <span>70 kg</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1">
+                <button onclick="editarExercicioTreinador(2)" class="w-7 h-7 rounded-lg bg-surface-container-high text-secondary hover:text-white flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[15px]">edit</span>
+                </button>
+                <button onclick="removerExercicioTreinador(this)" class="w-7 h-7 rounded-lg bg-surface-container-high text-secondary hover:text-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[15px]">delete</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Exercício 3 -->
+            <div class="flex items-center justify-between p-3 rounded-xl bg-surface-container border border-white/5 hover:border-primary-container/40 transition-all group">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-secondary cursor-grab active:cursor-grabbing text-[18px]">drag_indicator</span>
+                <img src="image/exercises/thumb/crucifixo_reto.png" onerror="this.src='image/logo-atrium.jpg'" class="w-10 h-10 rounded-lg object-cover bg-surface-container-low shrink-0 border border-white/5">
+                <div class="min-w-0">
+                  <h4 class="font-headline-sm text-[13px] text-on-surface font-bold truncate">Crucifixo Reto Halteres</h4>
+                  <div class="flex items-center gap-1.5 text-[11px] text-secondary mt-0.5">
+                    <span class="text-primary font-bold">3 séries</span>
+                    <span>•</span>
+                    <span>12 reps</span>
+                    <span>•</span>
+                    <span>20 kg</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1">
+                <button onclick="editarExercicioTreinador(3)" class="w-7 h-7 rounded-lg bg-surface-container-high text-secondary hover:text-white flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[15px]">edit</span>
+                </button>
+                <button onclick="removerExercicioTreinador(this)" class="w-7 h-7 rounded-lg bg-surface-container-high text-secondary hover:text-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[15px]">delete</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Exercício 4 -->
+            <div class="flex items-center justify-between p-3 rounded-xl bg-surface-container border border-white/5 hover:border-primary-container/40 transition-all group">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-secondary cursor-grab active:cursor-grabbing text-[18px]">drag_indicator</span>
+                <img src="image/exercises/thumb/triceps_testa.png" onerror="this.src='image/logo-atrium.jpg'" class="w-10 h-10 rounded-lg object-cover bg-surface-container-low shrink-0 border border-white/5">
+                <div class="min-w-0">
+                  <h4 class="font-headline-sm text-[13px] text-on-surface font-bold truncate">Tríceps Testa Barra W</h4>
+                  <div class="flex items-center gap-1.5 text-[11px] text-secondary mt-0.5">
+                    <span class="text-primary font-bold">3 séries</span>
+                    <span>•</span>
+                    <span>10 reps</span>
+                    <span>•</span>
+                    <span>32 kg</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1">
+                <button onclick="editarExercicioTreinador(4)" class="w-7 h-7 rounded-lg bg-surface-container-high text-secondary hover:text-white flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[15px]">edit</span>
+                </button>
+                <button onclick="removerExercicioTreinador(this)" class="w-7 h-7 rounded-lg bg-surface-container-high text-secondary hover:text-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[15px]">delete</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- BOTÃO ADICIONAR EXERCÍCIO -->
+          <button onclick="adicionarExercicioTreinador()" class="w-full py-2.5 rounded-xl border border-dashed border-white/20 text-secondary hover:text-white hover:border-primary text-[12px] font-bold flex items-center justify-center gap-2 transition-all">
+            <span class="material-symbols-outlined text-[16px]">add_circle</span>
+            <span>Adicionar Exercício do Banco (26 Biomecânicos)</span>
+          </button>
+        </div>
+
+        <!-- NOTAS TÉCNICAS DO TREINADOR -->
+        <div class="p-3.5 rounded-2xl bg-surface-container border border-white/5 space-y-2">
+          <label class="font-label-sm text-[11px] uppercase tracking-wider text-secondary font-bold flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-primary text-[16px]">edit_note</span>
+            <span>Orientações do Treinador (Atrium Academia)</span>
+          </label>
+          <textarea id="treinador-notas" rows="2" class="w-full bg-surface-container-lowest border border-white/10 rounded-xl p-3 text-[12px] text-white placeholder-secondary focus:outline-none focus:border-primary-container" placeholder="Ex: Cuidado com amplitude no supino se sentir pinçamento de ombro...">Manter escápulas aduzidas e travadas no banco durante toda a fase excêntrica do supino. Cadência 2:0:2.</textarea>
+        </div>
+
+        <!-- BOTÃO SALVAR E SINCRONIZAR COM SUPABASE -->
+        <div class="pt-2">
+          <button onclick="salvarPrescricaoTreinador()" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#FF852D] via-primary-container to-[#D95300] text-on-primary-container font-headline-sm text-label-lg uppercase tracking-wider shadow-[0_4px_24px_rgba(255,107,0,0.45)] active:scale-[0.98] transition-transform flex items-center justify-center gap-2 font-bold">
+            <span class="material-symbols-outlined text-[20px]">cloud_sync</span>
+            <span>Salvar no Supabase &amp; Sincronizar Aluno</span>
+          </button>
+        </div>
+
+      </section>
+
+      <!-- ========================================== -->
+      <!-- MODAL BIBLIOTECA BIOMECÂNICA (26 EXERCÍCIOS)-->
+      <!-- ========================================== -->
+      <div id="modal-biblioteca" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xl flex flex-col justify-end max-w-[440px] mx-auto transition-opacity">
+        <div class="bg-surface-container-lowest border-t border-white/10 rounded-t-3xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+          
+          <!-- HEADER DO MODAL -->
+          <div class="p-4 pb-2 border-b border-white/5 flex items-center justify-between">
+            <div>
+              <div class="flex items-center gap-1.5 text-primary text-[11px] font-bold uppercase tracking-wider">
+                <span class="material-symbols-outlined text-[15px]">fitness_center</span>
+                <span>Acervo Oficial Atrium Academia</span>
+              </div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface font-extrabold mt-0.5">26 Exercícios Biomecânicos</h3>
+            </div>
+            <button onclick="fecharBiblioteca()" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-secondary hover:text-white transition-colors">
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+
+          <!-- BUSCA E FILTROS POR GRUPO MUSCULAR -->
+          <div class="p-4 py-2.5 space-y-2 border-b border-white/5 bg-surface-container-lowest">
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-3 top-2.5 text-secondary text-[18px]">search</span>
+              <input type="text" id="busca-exercicio" onkeyup="filtrarExerciciosBiblioteca()" placeholder="Buscar por supino, terra, tríceps, agachamento..." class="w-full bg-surface-container border border-white/10 rounded-xl pl-9 pr-3 py-2 text-[12.5px] text-white placeholder-secondary focus:outline-none focus:border-primary-container">
+            </div>
+            <div class="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar text-[11px]">
+              <button onclick="filtrarCategoriaBiblioteca('todos', this)" class="cat-pill px-3 py-1 rounded-full bg-primary-container text-white font-bold shrink-0">Todos (26)</button>
+              <button onclick="filtrarCategoriaBiblioteca('Peito', this)" class="cat-pill px-3 py-1 rounded-full bg-surface-container text-secondary hover:text-white shrink-0">Peito</button>
+              <button onclick="filtrarCategoriaBiblioteca('Costas', this)" class="cat-pill px-3 py-1 rounded-full bg-surface-container text-secondary hover:text-white shrink-0">Costas</button>
+              <button onclick="filtrarCategoriaBiblioteca('Tríceps', this)" class="cat-pill px-3 py-1 rounded-full bg-surface-container text-secondary hover:text-white shrink-0">Tríceps</button>
+              <button onclick="filtrarCategoriaBiblioteca('Bíceps', this)" class="cat-pill px-3 py-1 rounded-full bg-surface-container text-secondary hover:text-white shrink-0">Bíceps</button>
+              <button onclick="filtrarCategoriaBiblioteca('Pernas', this)" class="cat-pill px-3 py-1 rounded-full bg-surface-container text-secondary hover:text-white shrink-0">Pernas</button>
+              <button onclick="filtrarCategoriaBiblioteca('Ombros', this)" class="cat-pill px-3 py-1 rounded-full bg-surface-container text-secondary hover:text-white shrink-0">Ombros</button>
+            </div>
+          </div>
+
+          <!-- LISTA DE EXERCÍCIOS -->
+          <div id="grid-biblioteca-exercicios" class="p-4 overflow-y-auto space-y-2.5 flex-1 max-h-[58vh] no-scrollbar">
+            <!-- Injetado dinamicamente via JS -->
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- NAVEGAÇÃO INFERIOR FIXA (5 ABAS) -->
+    <nav class="fixed bottom-0 z-50 w-full max-w-[440px] pb-safe bg-surface-container-lowest/95 backdrop-blur-2xl border-t border-white/5 shadow-[0_-4px_24px_rgba(0,0,0,0.8)]">
+      <div class="grid grid-cols-5 items-center h-16 px-1">
+        <button class="nav-btn flex flex-col items-center justify-center gap-0.5 min-h-[44px] transition-all text-primary-container font-headline-sm drop-shadow-[0_0_12px_rgba(255,107,0,0.45)]" data-tab="inicio" onclick="switchTab('inicio')">
+          <span class="material-symbols-outlined text-[22px]">grid_view</span>
+          <span class="font-label-sm text-[10px] tracking-tight">Início</span>
+        </button>
+        <button class="nav-btn flex flex-col items-center justify-center gap-0.5 min-h-[44px] transition-all text-secondary hover:text-on-surface" data-tab="plano" onclick="switchTab('plano')">
+          <span class="material-symbols-outlined text-[22px]">psychology</span>
+          <span class="font-label-sm text-[10px] tracking-tight">Meu Plano</span>
+        </button>
+        <button class="nav-btn flex flex-col items-center justify-center gap-0.5 min-h-[44px] transition-all text-secondary hover:text-on-surface" data-tab="treino" onclick="switchTab('treino')">
+          <span class="material-symbols-outlined text-[22px]">fitness_center</span>
+          <span class="font-label-sm text-[10px] tracking-tight">Treino</span>
+        </button>
+        <button class="nav-btn flex flex-col items-center justify-center gap-0.5 min-h-[44px] transition-all text-secondary hover:text-on-surface" data-tab="progresso" onclick="switchTab('progresso')">
+          <span class="material-symbols-outlined text-[22px]">monitoring</span>
+          <span class="font-label-sm text-[10px] tracking-tight">Evolução</span>
+        </button>
+        <button class="nav-btn flex flex-col items-center justify-center gap-0.5 min-h-[44px] transition-all text-secondary hover:text-on-surface" data-tab="configurar" onclick="switchTab('configurar')">
+          <span class="material-symbols-outlined text-[22px]">smart_toy</span>
+          <span class="font-label-sm text-[10px] tracking-tight">IA Setup</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- SCRIPTS NATIVOS E INTERATIVIDADE COMPLETA -->
+  <script>
+    // 1. GERENCIADOR DE ABAS / ROTEAMENTO SPA
+    function switchTab(tabId) {
+      // Esconder todas as views
+      document.querySelectorAll('.app-view').forEach(view => {
+        view.classList.remove('active');
+      });
+
+      // Mostrar a view solicitada
+      const targetView = document.getElementById('view-' + tabId);
+      if (targetView) {
+        targetView.classList.add('active');
+      }
+
+      // Atualizar botões da barra de navegação
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.getAttribute('data-tab') === tabId) {
+          btn.className = 'nav-btn flex flex-col items-center justify-center gap-0.5 min-h-[44px] transition-all text-primary-container font-headline-sm drop-shadow-[0_0_12px_rgba(255,107,0,0.45)]';
+        } else {
+          btn.className = 'nav-btn flex flex-col items-center justify-center gap-0.5 min-h-[44px] transition-all text-secondary hover:text-on-surface';
+        }
+      });
+
+      // Atualizar hash da URL sem scroll jump
+      history.replaceState(null, null, '#' + tabId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Leitura inicial do hash da URL
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      const validTabs = ['inicio', 'plano', 'treino', 'progresso', 'configurar', 'treinador'];
+      if (validTabs.includes(hash)) {
+        switchTab(hash);
+      } else {
+        switchTab('inicio');
+      }
+      updateExerciseUI();
+    });
+
+    // 2. CRONÔMETRO INTERATIVO DE DESCANSO (TREINO ATIVO)
+    let timeLeft = 38;
+    const totalTime = 60;
+    let isRunning = true;
+    const circumference = 640.88;
+
+    const timerDisplay = document.getElementById('timer-display');
+    const timerProgress = document.getElementById('timer-progress');
+    const playPauseBtn = document.getElementById('btn-play-pause');
+    const playPauseIcon = document.getElementById('play-pause-icon');
+    const minusBtn = document.getElementById('btn-minus-15');
+    const plusBtn = document.getElementById('btn-plus-15');
+    const skipBtn = document.getElementById('btn-skip-rest');
+
+    function updateTimerUI() {
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      if (timerDisplay) {
+        timerDisplay.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+      }
+      if (timerProgress) {
+        const offset = circumference - (timeLeft / totalTime) * circumference;
+        timerProgress.style.strokeDashoffset = offset;
+      }
+    }
+
+    const timerInterval = setInterval(() => {
+      if (isRunning && timeLeft > 0) {
+        timeLeft--;
+        updateTimerUI();
+      } else if (timeLeft <= 0) {
+        timeLeft = 0;
+        isRunning = false;
+        if (playPauseIcon) playPauseIcon.textContent = 'replay';
+        updateTimerUI();
+      }
+    }, 1000);
+
+    if (playPauseBtn) {
+      playPauseBtn.addEventListener('click', () => {
+        if (timeLeft <= 0) {
+          timeLeft = totalTime;
+          isRunning = true;
+          if (playPauseIcon) playPauseIcon.textContent = 'pause';
+        } else {
+          isRunning = !isRunning;
+          if (playPauseIcon) {
+            playPauseIcon.textContent = isRunning ? 'pause' : 'play_arrow';
+          }
+        }
+        updateTimerUI();
+      });
+    }
+
+    if (minusBtn) {
+      minusBtn.addEventListener('click', () => {
+        timeLeft = Math.max(0, timeLeft - 15);
+        updateTimerUI();
+      });
+    }
+
+    if (plusBtn) {
+      plusBtn.addEventListener('click', () => {
+        timeLeft = Math.min(totalTime, timeLeft + 15);
+        updateTimerUI();
+      });
+    }
+
+    if (skipBtn) {
+      skipBtn.addEventListener('click', () => {
+        timeLeft = 0;
+        isRunning = false;
+        updateTimerUI();
+      });
+    }
+    updateTimerUI();
+
+    // 3. CHECKLIST DE SÉRIES INTERATIVO
+    const completeSet3Btn = document.getElementById('btn-complete-set-3');
+    if (completeSet3Btn) {
+      completeSet3Btn.addEventListener('click', () => {
+        const setRow3 = document.getElementById('set-row-3');
+        const setRow4 = document.getElementById('set-row-4');
+        const setsCounter = document.getElementById('sets-counter');
+
+        if (setRow3) {
+          setRow3.className = 'set-row flex items-center justify-between p-3.5 rounded-xl bg-surface-container-low transition-all';
+          setRow3.innerHTML = `
+            <div class="flex items-center space-x-3">
+              <div class="w-7 h-7 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container shadow-sm">
+                <span class="material-symbols-outlined text-[18px] font-bold">check</span>
+              </div>
+              <div>
+                <span class="font-label-md text-label-md text-on-surface font-bold">Série 3</span>
+                <span class="font-body-sm text-body-sm text-secondary ml-1.5 font-medium">8 reps • 94 kg</span>
+              </div>
+            </div>
+            <div class="flex items-center space-x-1.5 text-secondary font-label-sm text-label-sm bg-surface-container px-2.5 py-1 rounded-md">
+              <span class="material-symbols-outlined text-[14px]">done_all</span>
+              <span>RPE 9.0</span>
+            </div>
+          `;
+        }
+
+        if (setRow4) {
+          setRow4.className = 'set-row relative flex items-center justify-between p-3.5 rounded-xl bg-surface-container-high shadow-lg';
+          setRow4.innerHTML = `
+            <div class="absolute left-0 inset-y-0 w-1 bg-primary-container rounded-l-xl"></div>
+            <div class="flex items-center space-x-3 pl-1">
+              <div class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-primary animate-pulse">
+                <span class="material-symbols-outlined text-[18px]">hourglass_top</span>
+              </div>
+              <div>
+                <div class="flex items-center space-x-2">
+                  <span class="font-label-md text-label-md text-on-surface font-bold">Série 4</span>
+                  <span class="bg-primary-container/20 text-primary font-label-sm text-label-sm px-2 py-0.2 rounded font-black tracking-wide uppercase">Atual</span>
+                </div>
+                <span class="font-body-sm text-body-sm text-on-surface font-medium">Até a falha • 94 kg</span>
+              </div>
+            </div>
+            <button onclick="finishWorkout()" class="flex items-center space-x-1 bg-primary-container hover:bg-tertiary-container text-on-primary-container font-label-sm text-label-sm font-bold uppercase tracking-wider px-3 py-1.5 rounded-lg active:scale-95 transition-all shadow-md shadow-primary-container/20">
+              <span>Finalizar</span>
+              <span class="material-symbols-outlined text-[15px]">done_all</span>
+            </button>
+          `;
+        }
+
+        if (setsCounter) {
+          setsCounter.innerHTML = 'Concluídas: <strong class="text-on-surface font-bold">3</strong> de 4';
+        }
+
+        // Reiniciar timer para descanso da próxima série
+        timeLeft = 60;
+        isRunning = true;
+        if (playPauseIcon) playPauseIcon.textContent = 'pause';
+        updateTimerUI();
+      });
+    }
+
+    // 3.1 MOTOR DE EXERCÍCIOS BIOMECÂNICOS COM GIFS REAIS
+    const exerciciosSessao = [
+      {
+        id: 1,
+        title: "Supino Reto Barra",
+        muscle: "Peitoral Maior • Força Pura • Bloco A",
+        gif: "image/exercises/gif/supino_reto_com_barra.gif",
+        record: "Recorde 94kg",
+        cadence: "Tempo 2:0:2",
+        tip: "Retraia bem as escápulas e mantenha o cotovelo a 75° do tronco.",
+        weight: 94,
+        reps: 8,
+        setsTotal: 4
+      },
+      {
+        id: 2,
+        title: "Supino Inclinado Barra",
+        muscle: "Peitoral Superior & Deltóide Anterior • Bloco A",
+        gif: "image/exercises/gif/supino_inclinado_com_barra.gif",
+        record: "Recorde 76kg",
+        cadence: "Tempo 3:0:1",
+        tip: "Banco a 30°-45°. Desça tocando levemente a parte alta do esterno.",
+        weight: 70,
+        reps: 10,
+        setsTotal: 4
+      },
+      {
+        id: 3,
+        title: "Crucifixo Reto Halteres",
+        muscle: "Alongamento sob Tensão Peitoral • Bloco B",
+        gif: "image/exercises/gif/crucifixo_reto.gif",
+        record: "Recorde 22kg/haltere",
+        cadence: "Tempo 3:1:1",
+        tip: "Leve flexão nos cotovelos. Foque no estiramento da fáscia na descida.",
+        weight: 20,
+        reps: 12,
+        setsTotal: 3
+      },
+      {
+        id: 4,
+        title: "Puxada Frontal Pulley",
+        muscle: "Grande Dorsal & Redondo Maior • Bloco C",
+        gif: "image/exercises/gif/pulley_frontal.gif",
+        record: "Recorde 65kg",
+        cadence: "Tempo 2:0:2",
+        tip: "Puxe direcionando os cotovelos para os bolsos da calça, peito aberto.",
+        weight: 60,
+        reps: 10,
+        setsTotal: 4
+      },
+      {
+        id: 5,
+        title: "Tríceps Testa Barra W",
+        muscle: "Cabeça Longa & Medial do Tríceps • Bloco D",
+        gif: "image/exercises/gif/triceps_testa.gif",
+        record: "Recorde 36kg",
+        cadence: "Tempo 3:0:1",
+        tip: "Cotovelos fixos apontados para o teto sem abrir para as laterais.",
+        weight: 32,
+        reps: 10,
+        setsTotal: 3
+      },
+      {
+        id: 6,
+        title: "Tríceps Corda no Cross",
+        muscle: "Pico de Contração do Tríceps • Bloco D",
+        gif: "image/exercises/gif/corda_cross.gif",
+        record: "Recorde 27.5kg",
+        cadence: "Tempo 2:1:2",
+        tip: "Abra a corda no final da extensão e segure 1 segundo em isometria.",
+        weight: 25,
+        reps: 12,
+        setsTotal: 3
+      }
+    ];
+
+    let currentExerciseIndex = 0;
+
+    function updateExerciseUI() {
+      const ex = exerciciosSessao[currentExerciseIndex];
+      if (!ex) return;
+
+      const titleEl = document.getElementById('active-exercise-title');
+      const muscleEl = document.getElementById('active-exercise-muscle');
+      const gifEl = document.getElementById('active-exercise-gif');
+      const stepEl = document.getElementById('active-exercise-step');
+      const recordEl = document.getElementById('active-exercise-record');
+      const cadenceEl = document.getElementById('active-exercise-cadence');
+      const tipEl = document.getElementById('active-exercise-tip');
+      const navTitleEl = document.getElementById('active-exercise-nav-title');
+      const weightVal = document.getElementById('weight-val');
+      const repsVal = document.getElementById('reps-val');
+
+      if (titleEl) titleEl.textContent = ex.title;
+      if (muscleEl) muscleEl.textContent = ex.muscle;
+      if (gifEl) {
+        gifEl.src = ex.gif;
+        gifEl.alt = 'Execução ' + ex.title;
+      }
+      if (stepEl) stepEl.textContent = `Exercício ${currentExerciseIndex + 1} de ${exerciciosSessao.length}`;
+      if (recordEl) recordEl.textContent = ex.record;
+      if (cadenceEl) cadenceEl.textContent = ex.cadence;
+      if (tipEl) tipEl.textContent = ex.tip;
+      if (navTitleEl) navTitleEl.textContent = `${currentExerciseIndex + 1}/${exerciciosSessao.length} • ${ex.title}`;
+
+      currentWeight = ex.weight;
+      currentReps = ex.reps;
+      if (weightVal) weightVal.innerHTML = `${currentWeight} <span class="text-body-sm font-normal text-secondary">kg</span>`;
+      if (repsVal) repsVal.innerHTML = `${currentReps} <span class="text-body-sm font-normal text-secondary">reps</span>`;
+
+      // Reset do cronômetro para descanso da transição
+      timeLeft = 60;
+      updateTimerUI();
+    }
+
+    function nextExercise() {
+      if (currentExerciseIndex < exerciciosSessao.length - 1) {
+        currentExerciseIndex++;
+        updateExerciseUI();
+      } else {
+        finishWorkout();
+      }
+    }
+
+    function prevExercise() {
+      if (currentExerciseIndex > 0) {
+        currentExerciseIndex--;
+        updateExerciseUI();
+      }
+    }
+
+    function finishWorkout() {
+      alert('🎉 Parabéns! Treino B concluído com sucesso!\n\n• Todos os exercícios da sessão finalizados\n• Sobrecarga e RPE computados pela IA\n• Dados salvos na evolução do aluno');
+      switchTab('progresso');
+    }
+
+    // 4. AJUSTE DE CARGA E REPETIÇÕES
+    let currentWeight = 94;
+    let currentReps = 8;
+    function adjustVal(type, delta) {
+      if (type === 'weight') {
+        currentWeight = Math.max(10, currentWeight + delta);
+        document.getElementById('weight-val').innerHTML = `${currentWeight} <span class="text-body-sm font-normal text-secondary">kg</span>`;
+      } else if (type === 'reps') {
+        currentReps = Math.max(1, currentReps + delta);
+        document.getElementById('reps-val').innerHTML = `${currentReps} <span class="text-body-sm font-normal text-secondary">reps</span>`;
+      }
+    }
+
+    // 5. SELETOR DE DIAS DA SEMANA (MEU PLANO)
+    document.querySelectorAll('.day-tab').forEach((tab) => {
+      tab.addEventListener('click', function() {
+        document.querySelectorAll('.day-tab').forEach((el) => {
+          el.className = 'day-tab flex flex-col items-center justify-center min-w-[58px] py-2.5 px-2 rounded-xl bg-surface-container text-secondary hover:text-on-surface transition-all';
+          const indicator = el.querySelector('span:last-child');
+          if (indicator) indicator.className = 'w-1.5 h-1.5 rounded-full bg-surface-container-high mt-1';
+        });
+        this.className = 'day-tab flex flex-col items-center justify-center min-w-[58px] py-2.5 px-2 rounded-xl bg-primary-container text-on-primary-container shadow-[0_0_16px_rgba(255,107,0,0.45)] transition-all';
+        const activeIndicator = this.querySelector('span:last-child');
+        if (activeIndicator) activeIndicator.className = 'w-1.5 h-1.5 rounded-full bg-white mt-1';
+      });
+    });
+
+    // 6. FILTRO DE DIAS NO PROGRESSO
+    document.querySelectorAll('.time-pill').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.time-pill').forEach(btn => {
+          btn.className = 'time-pill px-4 py-2 rounded-full font-label-md text-label-md transition-all shrink-0 bg-surface-container text-secondary hover:text-on-surface';
+        });
+        button.className = 'time-pill px-4 py-2 rounded-full font-label-md text-label-md transition-all shrink-0 bg-primary-container text-on-primary-container font-bold shadow-[0_0_16px_rgba(255,107,0,0.45)]';
+      });
+    });
+
+    // 7. CALIBRAÇÃO IA (CONFIGURAR)
+    const goalCards = document.querySelectorAll('.goal-card');
+    goalCards.forEach(card => {
+      card.addEventListener('click', () => {
+        goalCards.forEach(c => {
+          c.classList.remove('ring-2', 'ring-primary-container', 'shadow-[0_0_24px_rgba(255,107,0,0.25)]');
+          const check = c.querySelector('.goal-check');
+          if (check) {
+            check.className = 'goal-check w-7 h-7 rounded-full bg-surface-container-high text-secondary flex items-center justify-center flex-shrink-0 ml-2';
+            check.innerHTML = '<span class="material-symbols-outlined text-[18px]">radio_button_unchecked</span>';
+          }
+        });
+        card.classList.add('ring-2', 'ring-primary-container', 'shadow-[0_0_24px_rgba(255,107,0,0.25)]');
+        const activeCheck = card.querySelector('.goal-check');
+        if (activeCheck) {
+          activeCheck.className = 'goal-check w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center flex-shrink-0 ml-2 shadow-[0_0_10px_rgba(255,107,0,0.5)]';
+          activeCheck.innerHTML = '<span class="material-symbols-outlined text-[18px] font-bold">check</span>';
+        }
+      });
+    });
+
+    const activityLevels = [
+      { label: 'Sedentário', desc: 'Pouca ou nenhuma atividade física estruturada' },
+      { label: 'Levemente Ativo', desc: 'Caminhadas e treinos leves 1 a 2 vezes por semana' },
+      { label: 'Moderado', desc: 'Treino de 3 a 5 dias por semana com intensidade média' },
+      { label: 'Avançado / Atleta', desc: 'Treinamento diário de alta performance e carga máxima' }
+    ];
+
+    const slider = document.getElementById('activity-slider');
+    const labelEl = document.getElementById('activity-label');
+    const descEl = document.getElementById('activity-desc');
+
+    if (slider && labelEl && descEl) {
+      slider.addEventListener('input', (e) => {
+        const val = parseInt(e.target.value, 10);
+        const data = activityLevels[val] || activityLevels[2];
+        labelEl.textContent = data.label;
+        descEl.textContent = data.desc;
+      });
+    }
+
+    const dietTags = document.querySelectorAll('.diet-tag');
+    dietTags.forEach(tag => {
+      tag.addEventListener('click', () => {
+        const icon = tag.querySelector('.material-symbols-outlined');
+        const isActive = tag.classList.contains('active');
+        if (isActive) {
+          tag.classList.remove('active', 'bg-primary-container', 'text-on-primary-container', 'shadow-[0_0_12px_rgba(255,107,0,0.4)]');
+          tag.classList.add('bg-surface-container', 'text-secondary');
+          if (icon) icon.classList.add('hidden');
+        } else {
+          tag.classList.add('active', 'bg-primary-container', 'text-on-primary-container', 'shadow-[0_0_12px_rgba(255,107,0,0.4)]');
+          tag.classList.remove('bg-surface-container', 'text-secondary');
+          if (icon) {
+            icon.classList.remove('hidden');
+            icon.classList.add('block', 'font-bold');
+          }
+        }
+      });
+    });
+
+    function saveAndGeneratePlan() {
+      const btn = document.getElementById('generate-plan-btn');
+      if (btn) {
+        btn.innerHTML = '<span>Calibrando Parâmetros IA...</span><span class="material-symbols-outlined animate-spin">refresh</span>';
+        setTimeout(() => {
+          btn.innerHTML = '<span>Plano Atualizado com Sucesso!</span><span class="material-symbols-outlined">check_circle</span>';
+          setTimeout(() => {
+            btn.innerHTML = '<span>Salvar &amp; Atualizar Meu Plano</span><span class="material-symbols-outlined text-[20px]">auto_awesome</span>';
+            switchTab('plano');
+          }, 600);
+        }, 1000);
+      }
+    }
+
+    // 8. CHAT IA ATRIUM ACADEMIA (INTEGRAÇÃO GEMINI 1.5)
+    const geminiResponses = {
+      ombro: "⚠️ **Atrium IA Orienta:** Desconforto na cápsula anterior do ombro sugere sobrecarga no manguito rotador ou pegada excessivamente aberta. Para o Supino de hoje: **1)** Reduza a amplitude parando 2 dedos antes do esterno; **2)** Faça rotação neutra com halteres a 45°; **3)** Se persistir pinçamento, substitua por Voador com cotovelo baixo ou prancha isométrica.",
+      pretreino: "🍎 **Prescrição Nutricional Atrium:** Para consumir 45 minutos antes: aposte em carboidrato de rápida absorção com pouco resíduo gastrointestinal. Exemplo ideal: 1 banana amassada + 20g de aveia fina + 1 colher de mel ou café expresso simples sem açúcar. Evite gorduras ou excesso de fibras para não desviar fluxo sanguíneo do músculo.",
+      idoso: "❤️ **Protocolo Movimento 60+ (Atrium Academia):** O foco é densidade mineral óssea, equilíbrio e fortalecimento paravertebral sem impacto articular. Priorizamos exercícios sentados com apoio dorsal, elásticos com tração gradual e step baixo para propriocepção. Zero manobra de Valsalva (respiração livre contínua para evitar picos de pressão).",
+      cadencia: "⏱️ **Biomecânica de Alta Tensão:** Para hipertrofia limpa sem lesão articular, recomendo o padrão **2:0:2** ou **3:0:1** (3 segundos na descida excêntrica, sem repouso no fundo, 1 segundo subindo com explosão controlada). Essa cadência recruta até 30% mais unidades motoras do que repetições rápidas desgovernas."
+    };
+
+    function perguntarChip(texto) {
+      const input = document.getElementById('ai-user-input');
+      if (input) {
+        input.value = texto;
+        enviarPerguntaIA();
+      }
+    }
+
+    function enviarPerguntaIA() {
+      const input = document.getElementById('ai-user-input');
+      const responseBox = document.getElementById('ai-chat-response-box');
+      const responseText = document.getElementById('ai-chat-response-text');
+      if (!input || !input.value.trim() || !responseText) return;
+
+      const userQuery = input.value.trim().toLowerCase();
+      input.value = '';
+
+      // Feedback de carregamento (Gemini thinking)
+      responseText.innerHTML = '<span class="inline-flex items-center gap-1.5 text-primary"><span class="material-symbols-outlined animate-spin text-[16px]">sync</span> Atrium IA (Gemini 1.5) consultando metodologia biomecânica...</span>';
+
+      setTimeout(() => {
+        let resposta = "";
+        if (userQuery.includes("ombro") || userQuery.includes("dor") || userQuery.includes("desconforto")) {
+          resposta = geminiResponses.ombro;
+        } else if (userQuery.includes("comer") || userQuery.includes("pré-treino") || userQuery.includes("pre-treino") || userQuery.includes("energia") || userQuery.includes("nutrição")) {
+          resposta = geminiResponses.pretreino;
+        } else if (userQuery.includes("60+") || userQuery.includes("idoso") || userQuery.includes("movimento 60") || userQuery.includes("reabilitação")) {
+          resposta = geminiResponses.idoso;
+        } else if (userQuery.includes("cadência") || userQuery.includes("cadencia") || userQuery.includes("postura") || userQuery.includes("hipertrofia")) {
+          resposta = geminiResponses.cadencia;
+        } else {
+          resposta = `💪 **Análise do Treinador Atrium:** Excelente pergunta! Para o seu objetivo atual, mantenha o foco na técnica perfeita antes de progredir carga. No Supino e exercícios livres, priorize a cadência excêntrica lenta (2 a 3 segundos) para proteger as articulações e maximizar a hipertrofia. Qualquer dúvida adicional, nossa equipe presencial na Atrium Academia está pronta para te auxiliar!`;
+        }
+
+        responseText.innerHTML = `“${resposta}”`;
+        if (responseBox) {
+          responseBox.classList.add('ring-1', 'ring-primary-container');
+          setTimeout(() => responseBox.classList.remove('ring-1', 'ring-primary-container'), 1200);
+        }
+      }, 700);
+    }
+
+    // 9. BANCO LOCAL (LOCALSTORAGE) + GOOGLE AUTH & SUPABASE SESSION
+    const ATRIUM_DB_KEY = 'atrium_app_db_v1';
+    function loadAtriumDB() {
+      try {
+        return JSON.parse(localStorage.getItem(ATRIUM_DB_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+    function saveAtriumDB(patch) {
+      const current = loadAtriumDB();
+      const updated = Object.assign({}, current, patch, { updatedAt: new Date().toISOString() });
+      localStorage.setItem(ATRIUM_DB_KEY, JSON.stringify(updated));
+      return updated;
+    }
+
+    let isGoogleAuth = !!loadAtriumDB().googleAuth;
+    function applyGoogleAuthUI(connected) {
+      const textEl = document.getElementById('google-auth-text');
+      const btnEl = document.getElementById('google-auth-btn');
+      const avatarEl = document.getElementById('user-header-avatar');
+      if (connected) {
+        if (textEl) textEl.textContent = 'Henrique';
+        if (btnEl) btnEl.className = 'flex items-center gap-1 px-2 py-1 rounded-full bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 text-[10px] font-semibold shadow-sm';
+        if (avatarEl) avatarEl.title = 'Conectado via Google Auth (Supabase Atrium Academia)';
+      } else {
+        if (textEl) textEl.textContent = 'Google';
+        if (btnEl) btnEl.className = 'flex items-center gap-1 px-2 py-1 rounded-full bg-surface-container border border-white/10 text-secondary hover:text-white transition-all text-[10px] font-semibold';
+        if (avatarEl) avatarEl.title = 'Configurar Perfil e IA';
+      }
+    }
+    applyGoogleAuthUI(isGoogleAuth);
+
+    function toggleGoogleAuth() {
+      isGoogleAuth = !isGoogleAuth;
+      saveAtriumDB({ googleAuth: isGoogleAuth });
+      applyGoogleAuthUI(isGoogleAuth);
+      if (isGoogleAuth) {
+        alert('🔐 Google Auth Conectado com Sucesso via Supabase!\n\n• Usuário: Henrique (Aluno Atrium Academia)\n• Sessão JWT: ativa com RLS (Row Level Security)\n• Fichas e IA sincronizadas em tempo real.');
+      } else {
+        alert('Sessão encerrada com segurança.');
+      }
+    }
+
+    // 10. MODO TREINADOR (REPOSITÓRIOS WORKOUTX + OPENGYM + GERENCIAMENTO)
+    function mudarAlunoTreinador(alunoKey) {
+      const notas = document.getElementById('treinador-notas');
+      if (alunoKey === 'pedro') {
+        if (notas) notas.value = 'Manter escápulas aduzidas e travadas no banco durante toda a fase excêntrica do supino. Cadência 2:0:2.';
+      } else if (alunoKey === 'camila') {
+        if (notas) notas.value = 'Foco em densidade metabólica, descanso curto (40s) entre séries de agachamento e passadas.';
+      } else if (alunoKey === 'dona_maria') {
+        if (notas) notas.value = 'Programa Movimento 60+: Isometria controlada, zero carga axial na coluna vertebral, hidratação a cada 15 min.';
+      } else if (alunoKey === 'joao') {
+        if (notas) notas.value = 'Adaptação neuromuscular de iniciante: ênfase no padrão de movimento e amplitude completa sem carga excessiva.';
+      }
+    }
+
+    function editarExercicioTreinador(id) {
+      const novoPeso = prompt('Digite a nova carga padrão para este exercício (kg):', '95');
+      if (novoPeso !== null && novoPeso.trim() !== '') {
+        alert(`✅ Carga atualizada para ${novoPeso} kg na ficha do aluno.`);
+      }
+    }
+
+    function removerExercicioTreinador(btn) {
+      const item = btn.closest('.flex.items-center.justify-between');
+      if (item && confirm('Deseja remover este exercício da prescrição de hoje?')) {
+        item.remove();
+      }
+    }
+
+    function adicionarExercicioTreinador() {
+      const lista = document.getElementById('treinador-exercises-list');
+      if (!lista) return;
+
+      const novoItem = document.createElement('div');
+      novoItem.className = 'flex items-center justify-between p-3 rounded-xl bg-surface-container border border-white/5 hover:border-primary-container/40 transition-all group animate-fadeIn';
+      novoItem.innerHTML = `
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="material-symbols-outlined text-secondary cursor-grab active:cursor-grabbing text-[18px]">drag_indicator</span>
+          <img src="image/exercises/thumb/pulley_frontal.png" onerror="this.src='image/logo-atrium.jpg'" class="w-10 h-10 rounded-lg object-cover bg-surface-container-low shrink-0 border border-white/5">
+          <div class="min-w-0">
+            <h4 class="font-headline-sm text-[13px] text-on-surface font-bold truncate">Puxada Frontal Pulley</h4>
+            <div class="flex items-center gap-1.5 text-[11px] text-secondary mt-0.5">
+              <span class="text-primary font-bold">4 séries</span>
+              <span>•</span>
+              <span>10-12 reps</span>
+              <span>•</span>
+              <span>60 kg</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1">
+          <button onclick="editarExercicioTreinador(5)" class="w-7 h-7 rounded-lg bg-surface-container-high text-secondary hover:text-white flex items-center justify-center">
+            <span class="material-symbols-outlined text-[15px]">edit</span>
+          </button>
+          <button onclick="removerExercicioTreinador(this)" class="w-7 h-7 rounded-lg bg-surface-container-high text-secondary hover:text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[15px]">delete</span>
+          </button>
+        </div>
+      `;
+      lista.appendChild(novoItem);
+      alert('➕ Exercício "Puxada Frontal Pulley" adicionado com sucesso da biblioteca biomecânica!');
+    }
+
+    function salvarPrescricaoTreinador() {
+      const aluno = document.getElementById('treinador-aluno-select')?.value || 'pedro';
+      const notas = document.getElementById('treinador-notas')?.value || '';
+      saveAtriumDB({ treinadorAluno: aluno, treinadorNotas: notas });
+      alert('💾 Sincronização Concluída!\n\n• Ficha do aluno salva no banco local e pronta para Supabase PostgreSQL.\n• Notificação push disparada para o app do aluno.\n• Histórico de prescrições salvo com carimbo Atrium Academia.');
+    }
+
+    // 11. BIBLIOTECA COMPLETA DE 26 EXERCÍCIOS BIOMECÂNICOS (IGNITEGYM + OPENGYM)
+    const catalogoCompletoExercicios = [
+      // Peito
+      { slug: 'supino_reto_com_barra', title: 'Supino Reto Barra', category: 'Peito', muscle: 'Peitoral Maior', gif: 'image/exercises/gif/supino_reto_com_barra.gif', thumb: 'image/exercises/thumb/supino_reto_com_barra.png', weight: 94, reps: 8, cadence: '2:0:2', tip: 'Retraia bem as escápulas e mantenha o cotovelo a 75° do tronco.' },
+      { slug: 'supino_inclinado_com_barra', title: 'Supino Inclinado Barra', category: 'Peito', muscle: 'Peitoral Superior', gif: 'image/exercises/gif/supino_inclinado_com_barra.gif', thumb: 'image/exercises/thumb/supino_inclinado_com_barra.png', weight: 70, reps: 10, cadence: '3:0:1', tip: 'Banco a 30°-45°. Desça tocando levemente a parte alta do esterno.' },
+      { slug: 'crucifixo_reto', title: 'Crucifixo Reto Halteres', category: 'Peito', muscle: 'Alongamento Peitoral', gif: 'image/exercises/gif/crucifixo_reto.gif', thumb: 'image/exercises/thumb/crucifixo_reto.png', weight: 20, reps: 12, cadence: '3:1:1', tip: 'Leve flexão nos cotovelos. Foque no estiramento da fáscia na descida.' },
+      
+      // Costas
+      { slug: 'pulley_frontal', title: 'Puxada Frontal Pulley', category: 'Costas', muscle: 'Grande Dorsal', gif: 'image/exercises/gif/pulley_frontal.gif', thumb: 'image/exercises/thumb/pulley_frontal.png', weight: 60, reps: 10, cadence: '2:0:2', tip: 'Puxe direcionando os cotovelos para os bolsos da calça, peito aberto.' },
+      { slug: 'pulley_atras', title: 'Puxada Pulley Atrás', category: 'Costas', muscle: 'Dorsais & Romboides', gif: 'image/exercises/gif/pulley_atras.gif', thumb: 'image/exercises/thumb/pulley_atras.png', weight: 55, reps: 10, cadence: '2:0:2', tip: 'Mantenha tronco ereto sem projetar o pescoço excessivamente à frente.' },
+      { slug: 'remada_baixa', title: 'Remada Baixa Triângulo', category: 'Costas', muscle: 'Espessura Dorsal', gif: 'image/exercises/gif/remada_baixa.gif', thumb: 'image/exercises/thumb/remada_baixa.png', weight: 65, reps: 10, cadence: '2:1:2', tip: 'Puxe o triângulo contra o umbigo contraindo os dorsais no final.' },
+      { slug: 'serrote', title: 'Remada Serrote Unilateral', category: 'Costas', muscle: 'Grande Dorsal Isolado', gif: 'image/exercises/gif/serrote.gif', thumb: 'image/exercises/thumb/serrote.png', weight: 26, reps: 10, cadence: '2:0:2', tip: 'Coluna paralela ao chão, cotovelo raspando próximo à linha do tronco.' },
+      { slug: 'levantamento_terra', title: 'Levantamento Terra', category: 'Costas', muscle: 'Cadeia Posterior Total', gif: 'image/exercises/gif/levantamento_terra.gif', thumb: 'image/exercises/thumb/levantamento_terra.png', weight: 110, reps: 6, cadence: '2:1:1', tip: 'Barra colada nas canelas, coluna neutra e pressão firme dos pés no chão.' },
+
+      // Tríceps
+      { slug: 'triceps_testa', title: 'Tríceps Testa Barra W', category: 'Tríceps', muscle: 'Cabeça Longa & Medial', gif: 'image/exercises/gif/triceps_testa.gif', thumb: 'image/exercises/thumb/triceps_testa.png', weight: 32, reps: 10, cadence: '3:0:1', tip: 'Cotovelos fixos apontados para o teto sem abrir para as laterais.' },
+      { slug: 'corda_cross', title: 'Tríceps Corda no Cross', category: 'Tríceps', muscle: 'Pico de Contração', gif: 'image/exercises/gif/corda_cross.gif', thumb: 'image/exercises/thumb/corda_cross.png', weight: 25, reps: 12, cadence: '2:1:2', tip: 'Abra a corda no final da extensão e segure 1 segundo em isometria.' },
+      { slug: 'barra_cross', title: 'Tríceps Barra no Cross', category: 'Tríceps', muscle: 'Cabeça Lateral Tríceps', gif: 'image/exercises/gif/barra_cross.gif', thumb: 'image/exercises/thumb/barra_cross.png', weight: 35, reps: 10, cadence: '2:0:2', tip: 'Ombros estáveis e cotovelos travados ao lado das costelas.' },
+      { slug: 'frances_deitado_com_halteres', title: 'Tríceps Francês Deitado', category: 'Tríceps', muscle: 'Alongamento do Tríceps', gif: 'image/exercises/gif/frances_deitado_com_halteres.gif', thumb: 'image/exercises/thumb/frances_deitado_com_halteres.png', weight: 14, reps: 12, cadence: '3:0:1', tip: 'Desça os halteres ao lado das orelhas mantendo braços verticais.' },
+
+      // Bíceps
+      { slug: 'rosca_direta_barra_reta', title: 'Rosca Direta Barra Reta', category: 'Bíceps', muscle: 'Bíceps Braquial', gif: 'image/exercises/gif/rosca_direta_barra_reta.gif', thumb: 'image/exercises/thumb/rosca_direta_barra_reta.png', weight: 30, reps: 10, cadence: '2:0:2', tip: 'Sem embalar com a lombar. Suba controlando e contraia no topo.' },
+      { slug: 'rosca_alternada_com_banco_inclinado', title: 'Rosca Alternada Inclinada', category: 'Bíceps', muscle: 'Cabeça Longa do Bíceps', gif: 'image/exercises/gif/rosca_alternada_com_banco_inclinado.gif', thumb: 'image/exercises/thumb/rosca_alternada_com_banco_inclinado.png', weight: 14, reps: 10, cadence: '3:0:1', tip: 'Estiramento máximo das fibras ao posicionar o braço atrás do tronco.' },
+      { slug: 'rosca_scott_barra_w', title: 'Rosca Scott Barra W', category: 'Bíceps', muscle: 'Isolamento de Bíceps', gif: 'image/exercises/gif/rosca_scott_barra_w.gif', thumb: 'image/exercises/thumb/rosca_scott_barra_w.png', weight: 28, reps: 10, cadence: '2:0:2', tip: 'Apoie o peito firme no banco e não hiperestenda os cotovelos no final.' },
+      { slug: 'martelo_em_pe', title: 'Rosca Martelo em Pé', category: 'Bíceps', muscle: 'Braquial & Antebraço', gif: 'image/exercises/gif/martelo_em_pe.gif', thumb: 'image/exercises/thumb/martelo_em_pe.png', weight: 16, reps: 10, cadence: '2:0:2', tip: 'Pegada neutra constante para densidade de antebraço e braquial.' },
+      { slug: 'rosca_punho', title: 'Rosca Punho', category: 'Bíceps', muscle: 'Flexores do Antebraço', gif: 'image/exercises/gif/rosca_punho.gif', thumb: 'image/exercises/thumb/rosca_punho.png', weight: 18, reps: 15, cadence: '2:1:2', tip: 'Excelente para força de pegada e alívio de epicondilite.' },
+
+      // Pernas
+      { slug: 'leg_press_45_graus', title: 'Leg Press 45°', category: 'Pernas', muscle: 'Quadríceps & Glúteos', gif: 'image/exercises/gif/leg_press_45_graus.gif', thumb: 'image/exercises/thumb/leg_press_45_graus.png', weight: 220, reps: 10, cadence: '3:0:2', tip: 'Pés na largura dos ombros, não tire a lombar do encosto.' },
+      { slug: 'extensor_de_pernas', title: 'Cadeira Extensora', category: 'Pernas', muscle: 'Isolamento Quadríceps', gif: 'image/exercises/gif/extensor_de_pernas.gif', thumb: 'image/exercises/thumb/extensor_de_pernas.png', weight: 65, reps: 12, cadence: '2:1:2', tip: 'Segure 1 segundo no topo com os joelhos estendidos e desça com calma.' },
+      { slug: 'stiff', title: 'Stiff com Barra', category: 'Pernas', muscle: 'Isquiotibiais & Glúteo', gif: 'image/exercises/gif/stiff.gif', thumb: 'image/exercises/thumb/stiff.png', weight: 60, reps: 10, cadence: '3:0:1', tip: 'Projete o quadril para trás com coluna reta e joelhos semi-flexionados.' },
+      { slug: 'abdutora', title: 'Cadeira Abdutora', category: 'Pernas', muscle: 'Glúteo Médio & Mínimo', gif: 'image/exercises/gif/abdutora.gif', thumb: 'image/exercises/thumb/abdutora.png', weight: 55, reps: 15, cadence: '2:1:2', tip: 'Fundamental para estabilização de pelve e marcha no Programa 60+.' },
+
+      // Ombros & Trapézio
+      { slug: 'desenvolvimento_maquina', title: 'Desenvolvimento Máquina', category: 'Ombros', muscle: 'Deltóide Anterior', gif: 'image/exercises/gif/desenvolvimento_maquina.gif', thumb: 'image/exercises/thumb/desenvolvimento_maquina.png', weight: 50, reps: 10, cadence: '2:0:2', tip: 'Trajetória guiada que protege a cápsula articular do ombro.' },
+      { slug: 'neck-press', title: 'Desenvolvimento Militar', category: 'Ombros', muscle: 'Deltóides & Core', gif: 'image/exercises/gif/neck-press.gif', thumb: 'image/exercises/thumb/neck-press.png', weight: 45, reps: 8, cadence: '2:0:2', tip: 'Abdômen e glúteos contraídos para proteger a curvatura lombar.' },
+      { slug: 'elevacao_lateral_com_halteres_sentado', title: 'Elevação Lateral Sentado', category: 'Ombros', muscle: 'Deltóide Lateral', gif: 'image/exercises/gif/elevacao_lateral_com_halteres_sentado.gif', thumb: 'image/exercises/thumb/elevacao_lateral_com_halteres_sentado.png', weight: 12, reps: 12, cadence: '2:1:2', tip: 'Eleve até a linha dos ombros despejando o peso como se girasse um jarro.' },
+      { slug: 'encolhimento_com_barra', title: 'Encolhimento com Barra', category: 'Ombros', muscle: 'Trapézio Superior', gif: 'image/exercises/gif/encolhimento_com_barra.gif', thumb: 'image/exercises/thumb/encolhimento_com_barra.png', weight: 80, reps: 12, cadence: '1:1:2', tip: 'Suba em linha reta sem girar os ombros para não desgastar a articulação.' },
+      { slug: 'encolhimento_com_halteres', title: 'Encolhimento Halteres', category: 'Ombros', muscle: 'Trapézio Isolado', gif: 'image/exercises/gif/encolhimento_com_halteres.gif', thumb: 'image/exercises/thumb/encolhimento_com_halteres.png', weight: 28, reps: 12, cadence: '1:1:2', tip: 'Pegada neutra nas laterais com pico de contração de 1 segundo no topo.' }
+    ];
+
+    let categoriaFiltroAtiva = 'todos';
+
+    function renderizarBiblioteca(lista) {
+      const container = document.getElementById('grid-biblioteca-exercicios');
+      if (!container) return;
+      
+      container.innerHTML = lista.map((ex) => `
+        <div onclick="carregarExercicioNoTreino('${ex.slug}')" class="flex items-center justify-between p-3 rounded-2xl bg-surface-container border border-white/5 hover:border-primary-container/40 hover:bg-surface-container-high transition-all cursor-pointer group">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="relative w-12 h-12 rounded-xl overflow-hidden bg-surface-container-lowest shrink-0 border border-white/10 group-hover:border-primary-container/60">
+              <img src="${ex.thumb}" onerror="this.src='image/logo-atrium.jpg'" class="w-full h-full object-cover">
+              <span class="absolute bottom-0.5 right-0.5 w-2 h-2 rounded-full bg-primary-container"></span>
+            </div>
+            <div class="min-w-0">
+              <h4 class="font-headline-sm text-[13px] text-on-surface font-bold truncate group-hover:text-primary transition-colors">${ex.title}</h4>
+              <p class="font-body-sm text-[11px] text-secondary truncate mt-0.5">${ex.muscle} • ${ex.category}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary-container/15 text-primary border border-primary-container/30 uppercase">GIF 3D</span>
+            <span class="material-symbols-outlined text-primary text-[20px] group-hover:scale-110 transition-transform">play_circle</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function abrirBiblioteca() {
+      const modal = document.getElementById('modal-biblioteca');
+      if (modal) {
+        modal.classList.remove('hidden');
+        renderizarBiblioteca(catalogoCompletoExercicios);
+      }
+    }
+
+    function fecharBiblioteca() {
+      const modal = document.getElementById('modal-biblioteca');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function filtrarCategoriaBiblioteca(cat, btn) {
+      categoriaFiltroAtiva = cat;
+      document.querySelectorAll('.cat-pill').forEach(b => {
+        b.className = 'cat-pill px-3 py-1 rounded-full bg-surface-container text-secondary hover:text-white shrink-0';
+      });
+      if (btn) {
+        btn.className = 'cat-pill px-3 py-1 rounded-full bg-primary-container text-white font-bold shrink-0 shadow-sm';
+      }
+
+      filtrarExerciciosBiblioteca();
+    }
+
+    function filtrarExerciciosBiblioteca() {
+      const termo = (document.getElementById('busca-exercicio')?.value || '').toLowerCase().trim();
+      let filtrados = catalogoCompletoExercicios;
+
+      if (categoriaFiltroAtiva !== 'todos') {
+        filtrados = filtrados.filter(ex => ex.category === categoriaFiltroAtiva);
+      }
+
+      if (termo) {
+        filtrados = filtrados.filter(ex => 
+          ex.title.toLowerCase().includes(termo) || 
+          ex.muscle.toLowerCase().includes(termo) ||
+          ex.category.toLowerCase().includes(termo)
+        );
+      }
+
+      renderizarBiblioteca(filtrados);
+    }
+
+    function carregarExercicioNoTreino(slug) {
+      const exercicio = catalogoCompletoExercicios.find(e => e.slug === slug);
+      if (!exercicio) return;
+
+      const indexNaSessao = exerciciosSessao.findIndex(e => e.gif.includes(slug));
+      if (indexNaSessao >= 0) {
+        currentExerciseIndex = indexNaSessao;
+      } else {
+        exerciciosSessao.push({
+          id: exerciciosSessao.length + 1,
+          title: exercicio.title,
+          muscle: `${exercicio.muscle} • ${exercicio.category}`,
+          gif: exercicio.gif,
+          record: `Recorde ${exercicio.weight}kg`,
+          cadence: `Tempo ${exercicio.cadence}`,
+          tip: exercicio.tip,
+          weight: exercicio.weight,
+          reps: exercicio.reps,
+          setsTotal: 4
+        });
+        currentExerciseIndex = exerciciosSessao.length - 1;
+      }
+
+      fecharBiblioteca();
+      switchTab('treino');
+      updateExerciseUI();
+    }
+  </script>
+</body>
+</html>
